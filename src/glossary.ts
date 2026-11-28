@@ -19,7 +19,7 @@ const GLOSSARY: Record<string, GlossEntry> = {
   },
   phi: {
     term: 'φ(n) — Euler’s totient',
-    def: 'The count of integers from 1 to n that share no common factor with n. For n = p·q it equals (p−1)(q−1). It is the “clock size” that decides which exponent d undoes e; you can only compute it if you know the secret primes p and q.',
+    def: 'The number of integers from 1 to n that are coprime to n. For distinct primes p and q, φ(p·q) = (p−1)(q−1). The panel chooses d by inverting e modulo φ(n). Inverting e modulo the least common multiple of p−1 and q−1 also suffices.',
   },
   modexp: {
     term: 'Modular exponentiation',

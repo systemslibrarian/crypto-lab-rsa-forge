@@ -293,10 +293,10 @@
           panels, where WebCrypto generates the keys.
           The chain below turns the two secret primes into a public lock (n, e) and a private key (d) via
           <span class="gloss" tabindex="0" role="button" aria-expanded="false"
-                aria-describedby="gloss-body" data-gloss="phi">φ(n)</span>, and the whole point of
+                aria-describedby="gloss-body" data-gloss="phi">φ(n)</span>. Applying
           <span class="gloss" tabindex="0" role="button" aria-expanded="false"
-                aria-describedby="gloss-body" data-gloss="modexp">modular exponentiation</span> is that
-          it only inverts if you know d.
+                aria-describedby="gloss-body" data-gloss="modexp">modular exponentiation</span> with d
+          reverses the public operation for each message representative.
         </p>
         <div class="button-group">
           <button id="tb-gen-small" class="btn btn-primary" aria-label="Generate Small Key (32-bit primes): for visualization">
@@ -353,11 +353,16 @@
               ed mod φ(n) = —
             </div>
             <p class="step-desc" style="margin-top: 0.5rem; max-width: 70ch;">
-              Why this congruence matters: encrypting raises m to the e-th power, decrypting raises the result
-              to the d-th power, so decryption computes m<sup>(e·d)</sup>. Euler's theorem says that whenever
-              e·d ≡ 1 (mod φ(n)), that giant exponent collapses back to m<sup>1</sup> = m. In plain terms,
-              <strong>d is exactly the exponent that undoes e</strong> — and you can only compute d if you know
-              φ(n), which needs the secret primes p and q. That is the trapdoor, made concrete.
+              Decryption computes m<sup>ed</sup> modulo n. When m is coprime to n, Euler’s
+              theorem explains the round trip. It also works when m shares a prime factor with n:
+              modulo each of the two primes, either m is zero or Fermat’s little theorem applies.
+              Agreement modulo both primes gives the original m modulo n.
+            </p>
+            <p class="step-desc" style="margin-top: 0.5rem; max-width: 70ch;">
+              This panel chooses d so that ed ≡ 1 modulo φ(n). RSA only requires the congruence
+              modulo λ(n), the least common multiple of p − 1 and q − 1. For example, with
+              n = 55, e = 3 and d = 7, ed = 21 is 1 modulo λ(n) = 20. Even the message 5,
+              which shares a factor with 55, encrypts to 15 and decrypts to 5.
             </p>
           </div>
         </div>

@@ -5,6 +5,20 @@ import {
   isqrt, trialFactor,
 } from '../src/textbook.js';
 
+describe('RSA inversion over all message representatives', () => {
+  it('round-trips every residue for the lesson’s two-prime example', () => {
+    const n = 5n * 11n;
+    const e = 3n;
+    const d = 7n;
+    expect(e * d % 20n).toBe(1n);
+    expect(e * d % 40n).toBe(21n);
+    expect(modPow(5n, e, n)).toBe(15n);
+    for (let message = 0n; message < n; message++) {
+      expect(modPow(modPow(message, e, n), d, n)).toBe(message);
+    }
+  });
+});
+
 describe('modPow — modular exponentiation', () => {
   it('matches known small values', () => {
     expect(modPow(2n, 10n, 1000n)).toBe(24n);      // 1024 mod 1000
