@@ -152,6 +152,17 @@ export function setLoading(btn: HTMLButtonElement, loading: boolean, originalLab
   }
 }
 
+/**
+ * Return focus to a button that temporarily disabled itself while running.
+ * Do not steal focus if the user deliberately moved to another control while
+ * an asynchronous operation was in flight.
+ */
+export function restoreTriggerFocus(btn: HTMLButtonElement, wasFocused: boolean): void {
+  if (!wasFocused) return;
+  const active = document.activeElement;
+  if (!active || active === document.body || active === document.documentElement) btn.focus();
+}
+
 /** Format a bigint as hex string (even number of chars). */
 export function bigintToHex(n: bigint): string {
   const h = n.toString(16);

@@ -6,7 +6,9 @@
  * Specified in RFC 8017 (PKCS#1 v2.2) §8.1, §9.1.
  */
 
-import { announce, show, hide, setText, setLoading, toBase64, toHex } from './ui.js';
+import {
+  announce, show, hide, setText, setLoading, restoreTriggerFocus, toBase64, toHex,
+} from './ui.js';
 import { pssEncode, type PssFields } from './pss-encode.js';
 
 interface PssKeyPair {
@@ -145,6 +147,7 @@ function initPssDiagramHover(): void {
 async function generateKey(): Promise<void> {
   const btn = document.getElementById('pss-gen') as HTMLButtonElement;
   const lbl = btn.getAttribute('aria-label') ?? 'Generate signing key';
+  const restoreFocus = document.activeElement === btn;
   const revision = ++pssRevision;
   pssKey = null;
   retirePssEvidence();
@@ -179,6 +182,7 @@ async function generateKey(): Promise<void> {
     announce(`Key generation failed: ${msg}`);
   } finally {
     setLoading(btn, false, lbl);
+    restoreTriggerFocus(btn, restoreFocus);
   }
 }
 

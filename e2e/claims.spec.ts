@@ -234,6 +234,27 @@ test('textbook encrypt/decrypt round-trips and the ciphertext equals m^e mod n',
   await expect(page.locator('#tb-decrypted')).toHaveText(msg);
 });
 
+test('textbook RSA encrypts the submitted UTF-8 text without trimming it', async ({ page }) => {
+  await load(page);
+  await page.locator('#tb-gen-small').click();
+  await expect(page.locator('#tb-params')).toBeVisible();
+
+  // U+FEFF is encoded as EF BB BF, so unlike a leading NUL it survives the
+  // raw-integer conversion. Surrounding spaces are message bytes too.
+  const msg = '\uFEFFA ';
+  await page.locator('#tb-plaintext').fill(msg);
+  await page.locator('#tb-encrypt').click();
+  await expect(page.locator('#tb-encrypt-result')).toBeVisible();
+
+  const n = bigOf(await textOf(page, '#tb-n'));
+  const e = bigOf(await textOf(page, '#tb-e'));
+  const c = hexOf(await textOf(page, '#tb-ciphertext'));
+  expect(c).toBe(modPow(encodeMessage(msg), e, n));
+
+  await page.locator('#tb-decrypt').click();
+  expect(await page.locator('#tb-decrypted').textContent()).toBe(msg);
+});
+
 test('textbook encryption refuses a message wider than the modulus and says so', async ({
   page,
 }) => {
@@ -262,7 +283,7 @@ test('textbook encryption rejects an empty message', async ({ page }) => {
   await page.locator('#tb-gen-small').click();
   await expect(page.locator('#tb-params')).toBeVisible();
 
-  await page.locator('#tb-plaintext').fill('   ');
+  await page.locator('#tb-plaintext').fill('');
   await page.locator('#tb-encrypt').click();
   await expect(page.locator('#aria-live')).toContainText('Please enter a message to encrypt.');
   await expect(page.locator('#tb-encrypt-result')).toBeHidden();
@@ -397,7 +418,10 @@ test('OAEP encrypt/decrypt round-trips through a real 2048-bit WebCrypto key', a
   await expect(page.locator('#oaep-2048-timing')).toBeVisible({ timeout: 60_000 });
   expect(numOf(await textOf(page, '#oaep-2048-kg-time'))).toBeGreaterThanOrEqual(0);
 
-  const plaintext = 'Round-trip me, OAEP.';
+  // TextDecoder strips a leading UTF-8 BOM by default. U+FEFF is intentional
+  // message content here, so the displayed recovery must retain it along with
+  // tabs, newlines and surrounding spaces.
+  const plaintext = '\uFEFF  Round-trip\tme,\nOAEP.  ';
   await page.locator('#oaep-plaintext').fill(plaintext);
   await page.locator('#oaep-encrypt-2048').click();
   await expect(page.locator('#oaep-encrypt-result')).toBeVisible({ timeout: 30_000 });
@@ -412,7 +436,30 @@ test('OAEP encrypt/decrypt round-trips through a real 2048-bit WebCrypto key', a
   await expect(page.locator('#oaep-decrypt-output')).toHaveClass(/result-box-success/);
   await expect(page.locator('#oaep-decrypt-status')).toContainText('✓ Decryption successful');
   // The recovered text is the verdict: it must be the message, not a placeholder.
-  await expect(page.locator('#oaep-decrypt-text')).toHaveText(plaintext);
+  const recovered = (await page.locator('#oaep-decrypt-text').textContent()) ?? '';
+  expect(recovered).toBe(plaintext);
+  expect([...new TextEncoder().encode(recovered)]).toEqual([
+    ...new TextEncoder().encode(plaintext),
+  ]);
+});
+
+test('OAEP exact-text recovery also holds at the 380px lesson viewport', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 380, height: 900 });
+  await load(page);
+  await openPanel(page, 2);
+
+  await page.locator('#oaep-gen-2048').click();
+  await expect(page.locator('#oaep-2048-timing')).toBeVisible({ timeout: 60_000 });
+
+  const plaintext = '\uFEFFmobile\ttext\nwith spaces  ';
+  await page.locator('#oaep-plaintext').fill(plaintext);
+  await page.locator('#oaep-encrypt-2048').click();
+  await expect(page.locator('#oaep-encrypt-result')).toBeVisible({ timeout: 30_000 });
+  await page.locator('#oaep-decrypt-2048').click();
+  await expect(page.locator('#oaep-decrypt-output')).toBeVisible({ timeout: 30_000 });
+
+  expect(await page.locator('#oaep-decrypt-text').textContent()).toBe(plaintext);
 });
 
 test('OAEP refuses a plaintext past the k-2hLen-2 limit and names the limit', async ({ page }) => {
@@ -1317,6 +1364,14 @@ test('Tabs 7–8: edits and fresh keys retire results, while identical inputs pr
      RSASSA-PKCS1-v1_5 is included only for compatibility with existing
      applications." FIPS 186-5 §5.4: "Both of these signature schemes are
      approved for use."
+   - RFC 8017 §8.1 conditions PSS's essentially tight RSA-inversion reduction
+     on random-oracle treatment of the hash and mask-generation functions.
+     Jager–Kakvi–May (2018) proves v1.5 EUF-CMA under stated model and parameter
+     conditions, so the schemes cannot be reduced to categorical malleability labels.
+   - Bellare–Rogaway introduced OAEP; Fujisaki–Okamoto–Pointcheval–Stern later
+     proved RSA-OAEP IND-CCA2 under RSA in the random-oracle model, non-tightly.
+   - NIST's current PQC project page lists FIPS 206 in development, HQC selected
+     for standardization, and additional signature candidates under evaluation.
    - RFC 8017 §9.1.1: the eight initial zero octets are step 5.
    - Ronen et al., ePrint 2018/1173, "The 9 Lives of Bleichenbacher's CAT:
      New Cache ATtacks on TLS Implementations" (CVE-2018-12404).
@@ -1334,12 +1389,25 @@ test('standards attributions, printed key sizes and the bar scaling match their 
   const oaepPanel = await textOf(page, '#panel-2');
   expect(oaepPanel).toContain('EME-OAEP encoding (Step 2 of §7.1.1)');
   expect(oaepPanel).not.toContain('EMSA-OAEP');
+  expect(oaepPanel).toContain('Bellare and Rogaway introduced OAEP in 1994');
+  expect(oaepPanel).toContain('Fujisaki, Okamoto, Pointcheval, and Stern');
+  expect(oaepPanel).toContain('random-oracle model under the RSA assumption');
+  expect(oaepPanel).toContain('reduction is explicitly non-tight');
+  expect(oaepPanel).not.toContain('introduced by Bellare and Rogaway (1994) and proven secure');
 
   await openPanel(page, 3);
   const sigPanel = await textOf(page, '#panel-3');
   expect(sigPanel).toContain('FIPS 186-5 §5.4 approves both schemes');
   expect(sigPanel).toContain('REQUIRED in new applications');
   expect(sigPanel).toContain('only for compatibility with existing applications');
+  expect(sigPanel).toContain('Jager–Kakvi–May (2018): EUF-CMA under RSA');
+  expect(sigPanel).toContain('tight under the Phi-Hiding assumption');
+  expect(sigPanel).toContain('essentially tight link to RSA inversion');
+  expect(sigPanel).toContain('hash and mask-generation functions are random oracles');
+  expect(sigPanel).toContain('does not cover reusing the same RSA key with a second signature scheme');
+  expect(sigPanel).not.toContain('No tight reduction known');
+  expect(sigPanel).not.toContain('Potentially malleable');
+  expect(sigPanel).not.toContain('Non-malleable by design');
   expect(sigPanel).not.toContain('Legacy — not recommended for new systems');
   expect(sigPanel).not.toContain('NIST recommendation');
 
@@ -1354,6 +1422,11 @@ test('standards attributions, printed key sizes and the bar scaling match their 
 
   await openPanel(page, 6);
   const comparePanel = await textOf(page, '#panel-6');
+  expect(comparePanel).toContain('NIST has finalized FIPS 203, 204, and 205');
+  expect(comparePanel).toContain('FIPS 206 remains in development');
+  expect(comparePanel).toContain('HQC has been selected for standardization');
+  expect(comparePanel).toMatch(/additional signature candidates remain under\s+evaluation/);
+  expect(comparePanel).not.toContain("PQC standardization is complete");
   expect(comparePanel).toContain('33 B compressed');
   expect(comparePanel).toContain('32 B shared secret');
   expect(comparePanel).not.toContain('32 B compressed');
@@ -1376,6 +1449,11 @@ test('standards attributions, printed key sizes and the bar scaling match their 
   expect(comparePanel).toContain('per NIST IR 8547 Table 1');
   expect(comparePanel).not.toContain('168');
   expect(comparePanel).not.toContain('NIST L3');
+
+  const hero = await textOf(page, '.cl-hero-desc');
+  expect(hero).toContain('Håstad broadcast attack against small-exponent textbook RSA');
+  expect(hero).toContain('Bleichenbacher padding-oracle attack against PKCS#1 v1.5 encryption');
+  expect(hero).not.toContain('Bleichenbacher padding-oracle attacks against textbook RSA');
 
   // Every bar's declared width is recomputed from the page's OWN printed byte
   // value against the page's OWN 100% base, so a bar cannot be drawn longer

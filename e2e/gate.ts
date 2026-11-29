@@ -857,8 +857,9 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#tb-factor-found')).toHaveText(/^Factored! n = \d+ × \d+$/);
   await scanAt('the factoring wall, a real 40-bit modulus split by trial division');
 
-  await page.click('#tb-gen-small');
+  await page.locator('#tb-gen-small').press('Enter');
   await expect(page.locator('#tb-gen-small')).toBeEnabled();
+  await expect(page.locator('#tb-gen-small')).toBeFocused();
   await expect(page.locator('#tb-params')).toBeVisible();
   await expect(page.locator('#tb-crypto-card')).toBeVisible();
   await expect(page.locator('#tb-p')).not.toHaveText('—');
@@ -904,8 +905,9 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scanAt('the 128-byte determinism contrast grid, textbook beside OAEP');
 
   // A fresh key must retire every result produced under the old one.
-  await page.click('#tb-gen-large');
+  await page.locator('#tb-gen-large').press('Enter');
   await expect(page.locator('#tb-gen-large')).toBeEnabled({ timeout: 120_000 });
+  await expect(page.locator('#tb-gen-large')).toBeFocused();
   await expect(page.locator('#tb-n')).not.toHaveText('—');
   await expect(page.locator('#tb-encrypt-result')).toBeHidden();
   await expect(page.locator('#tb-decrypt-section')).toBeHidden();
@@ -940,8 +942,9 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scanAt('the OAEP avalanche, changed bytes highlighted');
 
   await expect(page.locator('#oaep-encrypt-2048')).toBeDisabled();
-  await page.click('#oaep-gen-2048');
+  await page.locator('#oaep-gen-2048').press('Enter');
   await expect(page.locator('#oaep-gen-2048')).toBeEnabled({ timeout: 120_000 });
+  await expect(page.locator('#oaep-gen-2048')).toBeFocused();
   await expect(page.locator('#oaep-2048-timing')).toBeVisible();
   await expect(page.locator('#oaep-encrypt-card')).toBeVisible();
   await expect(page.locator('#oaep-encrypt-2048')).toBeEnabled();
@@ -980,16 +983,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   // Regenerating the key retires the old ciphertext instead of leaving a
   // decrypt button that can only fail under the replacement key.
-  await page.click('#oaep-gen-2048');
+  await page.locator('#oaep-gen-2048').press('Enter');
   await expect(page.locator('#oaep-gen-2048')).toBeEnabled({ timeout: 120_000 });
+  await expect(page.locator('#oaep-gen-2048')).toBeFocused();
   await expect(page.locator('#oaep-encrypt-result')).toBeHidden();
   await expect(page.locator('#oaep-decrypt-card')).toBeHidden();
   await expect(page.locator('#oaep-randomize-card')).toBeHidden();
   await expect(page.locator('#oaep-decrypt-2048')).toBeDisabled();
   await scanAt('fresh OAEP key — all evidence from the previous key retired');
 
-  await page.click('#oaep-gen-4096');
+  await page.locator('#oaep-gen-4096').press('Enter');
   await expect(page.locator('#oaep-gen-4096')).toBeEnabled({ timeout: 180_000 });
+  await expect(page.locator('#oaep-gen-4096')).toBeFocused();
   await expect(page.locator('#oaep-4096-timing')).toBeVisible();
   await expect(page.locator('#oaep-encrypt-4096')).toBeEnabled();
   await page.click('#oaep-encrypt-4096');
@@ -1009,8 +1014,9 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   );
   await scanAt('PSS field tooltip, before any signature');
 
-  await page.click('#pss-gen');
+  await page.locator('#pss-gen').press('Enter');
   await expect(page.locator('#pss-gen')).toBeEnabled({ timeout: 120_000 });
+  await expect(page.locator('#pss-gen')).toBeFocused();
   await expect(page.locator('#pss-sign-section')).toBeVisible();
   await expect(page.locator('#pss-keygen-status')).toHaveText('2048-bit RSA-PSS key pair ready.');
   await scanAt('PSS signing key generated');

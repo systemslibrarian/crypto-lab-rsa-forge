@@ -12,7 +12,9 @@
  * but no extra time. See README.md “What Can Go Wrong”.
  */
 
-import { announce, show, hide, setText, setLoading, toBase64, toHex, truncate } from './ui.js';
+import {
+  announce, show, hide, setText, setLoading, restoreTriggerFocus, toBase64, toHex, truncate,
+} from './ui.js';
 import { oaepEncode, mgf1, type OaepFields } from './oaep-encode.js';
 
 interface OaepKeyPair {
@@ -263,6 +265,7 @@ async function generateKey(bits: 2048 | 4096): Promise<void> {
   const btnId = `oaep-gen-${bits}`;
   const btn = document.getElementById(btnId) as HTMLButtonElement;
   const originalLabel = btn.getAttribute('aria-label') ?? `Generate ${bits}-bit RSA key`;
+  const restoreFocus = document.activeElement === btn;
   const revision = ++oaepRevision;
   oaepKeys[bits] = null;
   retireOaepEvidence();
@@ -306,6 +309,7 @@ async function generateKey(bits: 2048 | 4096): Promise<void> {
     announce(`Key generation failed: ${msg}`);
   } finally {
     setLoading(btn, false, originalLabel);
+    restoreTriggerFocus(btn, restoreFocus);
   }
 }
 
@@ -394,7 +398,10 @@ async function doDecrypt(bits: 2048 | 4096): Promise<void> {
     const pt = await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, kp.privateKey, ciphertext);
     if (revision !== oaepRevision || lastCiphertext !== ciphertext || lastCiphertextKey !== kp) return;
     const decTime = Math.round(performance.now() - t0);
-    const text = new TextDecoder().decode(pt);
+    // RSAES-OAEP-DECRYPT returns the exact message octet string. The default
+    // TextDecoder consumes an initial UTF-8 BOM; ignoreBOM=true instead treats
+    // U+FEFF as message content so the rendered text matches those octets.
+    const text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(pt);
 
     // Update timing
     setText(`oaep-${bits}-dec-time`, String(decTime));

@@ -10,7 +10,7 @@
  */
 
 import {
-  announce, show, hide, setText, setLoading,
+  announce, show, hide, setText, setLoading, restoreTriggerFocus,
   bigintToHex, bytesToBigint,
 } from './ui.js';
 
@@ -244,7 +244,10 @@ export function decodeMessage(m: bigint): string {
   for (let i = 0; i < bytes.length; i++) {
     bytes[i] = parseInt(padded.slice(i * 2, i * 2 + 2), 16);
   }
-  return new TextDecoder().decode(bytes);
+  // Treat a leading UTF-8 BOM as message content. The raw-integer panel has no
+  // text-normalization layer, so decryption should render every recoverable
+  // UTF-8 byte rather than silently consuming U+FEFF.
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes);
 }
 
 /* ── Panel 1 UI ─────────────────────────────────────────────── */
@@ -372,6 +375,7 @@ function runFactorWall(): void {
 
 function generateKey(primeBits: number, btn: HTMLButtonElement): void {
   const label = btn.getAttribute('aria-label') ?? 'Generate RSA key';
+  const restoreFocus = document.activeElement === btn;
   const generation = ++tbKeyGeneration;
   tbKey = null;
   retireTextbookEvidence();
@@ -418,6 +422,7 @@ function generateKey(primeBits: number, btn: HTMLButtonElement): void {
       announce(`Key generation failed: ${msg}`);
     } finally {
       setLoading(btn, false, label);
+      restoreTriggerFocus(btn, restoreFocus);
     }
   }, 10);
 }
@@ -425,8 +430,8 @@ function generateKey(primeBits: number, btn: HTMLButtonElement): void {
 function encryptMessage(): void {
   if (!tbKey) return;
   const input = document.getElementById('tb-plaintext') as HTMLInputElement;
-  const rawMsg = input.value.trim();
-  if (!rawMsg) {
+  const rawMsg = input.value;
+  if (rawMsg.length === 0) {
     announce('Please enter a message to encrypt.');
     input.focus();
     return;
@@ -459,7 +464,7 @@ function decryptMessage(): void {
 function demonstrateDeterminism(): void {
   if (!tbKey) return;
   const input = document.getElementById('tb-plaintext') as HTMLInputElement;
-  const rawMsg = input.value.trim() || 'Demo';
+  const rawMsg = input.value || 'Demo';
 
   const m = encodeMessage(rawMsg);
   if (m >= tbKey.n) {

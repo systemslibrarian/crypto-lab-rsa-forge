@@ -15,8 +15,8 @@ Two appended tabs add implementation pitfalls and a one-bit decryption oracle. *
 
 ## When to Use It
 
-- **Encrypting data for a single recipient over an untrusted channel** — RSA-OAEP provides IND-CCA2 security, meaning ciphertexts are non-malleable and semantically secure under chosen-ciphertext attack.
-- **Signing data to prove authenticity and integrity** — RSA-PSS provides a tight security reduction to the RSA problem in the random oracle model, making it the preferred RSA signature scheme for new systems.
+- **Encrypting data for a single recipient over an untrusted channel** — RSA-OAEP has an IND-CCA2 proof in the random-oracle model under the RSA assumption; Fujisaki–Okamoto–Pointcheval–Stern explicitly describe the reduction as non-tight.
+- **Signing data to prove authenticity and integrity** — RFC 8017 gives RSA-PSS an essentially tight reduction to RSA inversion when the hash and mask-generation functions are treated as random oracles, making it the RFC's preferred RSA signature scheme for new systems.
 - **Wrapping symmetric keys for hybrid encryption** — RSA-OAEP is commonly used to transport an AES session key, since RSA plaintext is limited to modulus size minus padding overhead (k − 66 bytes for SHA-256).
 - **Legacy interoperability with systems that require RSA** — many existing protocols (TLS certificate signatures, S/MIME, PKCS#12) still mandate RSA support.
 - **Do NOT use RSA when post-quantum security is required** — Shor's algorithm breaks all RSA key sizes in polynomial time on a fault-tolerant quantum computer. Use ML-KEM (FIPS 203) for key encapsulation or ML-DSA (FIPS 204) for signatures instead.
