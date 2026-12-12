@@ -1066,7 +1066,9 @@ main {
   font-size: var(--text-sm);
   color: var(--c-text-muted);
 }
-.citation a { color: var(--c-primary); text-decoration: underline; }
+.citation a,
+.intro-onramp-more a,
+.card li a { color: var(--c-primary); text-decoration: underline; }
 
 /* ── Loading spinner ────────────────────────────────────────── */
 .loading-spinner {
