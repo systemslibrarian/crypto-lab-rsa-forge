@@ -173,7 +173,7 @@
             </div>
             <aside class="cl-hero-why" aria-label="Why it matters">
               <span class="cl-hero-why-label">WHY IT MATTERS</span>
-              <p class="cl-hero-why-text">RSA still guards TLS, SSH, JWTs, and code signing in 2026, yet ships broken when padding is wrong — Bleichenbacher (1998) resurfaced in production stacks in 2017. And a future quantum computer breaks it outright.</p>
+              <p class="cl-hero-why-text">RSA supports encryption and signatures through different schemes. Poor encoding or an exposed oracle can defeat a deployment without factoring its modulus. A sufficiently capable fault-tolerant quantum computer would also threaten RSA itself.</p>
             </aside>
           </div>
         </div>
@@ -190,21 +190,30 @@
         <p class="intro-onramp-lead">
           The <strong>public key</strong> is an open padlock that anyone can snap shut on a box; the
           <strong>private key</strong> is the only key that opens it. So anyone can lock a message to you,
-          but only you can read it. RSA builds that padlock out of a single number <code>n</code> that is the
-          product of two secret prime numbers — <em>easy to multiply together, but effectively impossible to
-          pull back apart</em>. That one-way difficulty is the whole trick: it is called a
+          but only you can read it. RSA publishes a modulus <code>n</code>, the product of two secret
+          primes, together with a public exponent <code>e</code>. For correctly generated large keys,
+          multiplying the primes is easy and recovering them is infeasible with known classical methods.
+          The RSA operation <code>m → m<sup>e</sup> mod n</code> is a
           <span class="gloss" tabindex="0" role="button" aria-expanded="false"
                 aria-describedby="gloss-body" data-gloss="trapdoor">trapdoor</span>, and everything below is
-          built on it.
+          built on it. Knowing the factors lets you recover the private key, but attacks on RSA schemes
+          need not factor <code>n</code>.
         </p>
         <p class="intro-onramp-more">
           Below you can generate real keys, encrypt and decrypt, add the padding
           (<span class="gloss" tabindex="0" role="button" aria-expanded="false"
                  aria-describedby="gloss-body" data-gloss="oaep">OAEP</span>,
           <span class="gloss" tabindex="0" role="button" aria-expanded="false"
-                 aria-describedby="gloss-body" data-gloss="pss">PSS</span>) that makes RSA safe in
-          practice, and then <em>break</em> the versions that skip it. Hover or tap any
+                 aria-describedby="gloss-body" data-gloss="pss">PSS</span>) used in RSA encryption and
+          signatures, and then <em>break</em> deliberately vulnerable versions. Secure use also depends
+          on key generation, implementation, and the surrounding protocol. Hover or tap any
           <span class="gloss-example">dotted term</span> for a plain-language definition.
+        </p>
+        <p class="intro-onramp-more">
+          <a href="https://www.rfc-editor.org/rfc/rfc8017.html" target="_blank" rel="noopener noreferrer">RFC 8017</a>
+          specifies the encryption and signature schemes. Secondary background:
+          <a href="https://ceoeconomy.com/article/rsa-encryption-explained-how-it-works-quantum-ai-threat" target="_blank" rel="noopener noreferrer">CEO Economy, “RSA explained” (10 December 2026)</a>.
+          A signature authenticates a supplied message; it does not conceal it by “encrypting with the private key.”
         </p>
       </div>
     </div>
@@ -399,7 +408,7 @@
           </div>
           <div class="factor-side factor-side-hard">
             <div class="factor-side-head">
-              <span class="factor-side-tag hard" aria-hidden="true">IMPOSSIBLE</span>
+              <span class="factor-side-tag hard" aria-hidden="true">HARD</span>
               <span class="factor-side-title">A real 2048-bit n</span>
             </div>
             <div class="factor-side-n">
@@ -409,22 +418,23 @@
               </div>
             </div>
             <button class="btn btn-secondary" type="button" disabled
-                    aria-label="…now try the 2048-bit n: factoring a 2048-bit modulus is computationally infeasible and is disabled">
+                    aria-label="2048-bit comparison: this demo does not attempt large-modulus factoring">
               …now try the 2048-bit n
             </button>
             <div class="factor-result">
-              <div class="factor-found impossible">≈ 3 × 10<sup>13</sup> years on all computers on Earth</div>
+              <div class="factor-found impossible">≈112 bits of classical security</div>
               <div class="step-desc">
-                The best known algorithm (the general number field sieve) would take longer than the current
-                age of the universe (~1.4 × 10<sup>10</sup> years). Same operation, same button in principle —
-                the only thing that changed is the size of n. That gap <em>is</em> the trapdoor.
+                NIST associates a well-generated RSA-2048 modulus with about 112 bits of classical
+                security. This is a security-strength comparison, not a measured runtime or a count of
+                all computers on Earth. Weak prime generation can make a large modulus easy to factor.
               </div>
             </div>
           </div>
         </div>
         <div class="citation" style="margin-top: 1rem;">
-          The small side runs real trial-division in your browser — no shortcuts, no stored answer. The 2048-bit
-          estimate follows GNFS complexity L[1/3, 1.923]; see NIST SP 800-57 Part 1 Rev. 5 §5.6.1.
+          The small side runs real trial division in your browser. The large side uses
+          <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf" target="_blank" rel="noopener noreferrer">NIST SP 800-57 Part 1 Rev. 5, Table 2</a>.
+          It is not an extrapolation from this trial-division timer; large general RSA moduli are assessed using number-field-sieve attacks.
         </div>
       </div>
 
@@ -1591,9 +1601,9 @@
       <div class="card">
         <h3 class="card-title">Why TLS 1.3 Removed Static RSA Key Transport</h3>
         <ul style="color: var(--color-text-muted); line-height: 1.8; padding-left: 1.5rem; font-size: 0.9375rem;">
-          <li><strong style="color: var(--color-text);">No forward secrecy:</strong> RSA key exchange uses the server's long-term private key to wrap the session key. Compromise of the private key retroactively decrypts all past traffic.</li>
+          <li><strong style="color: var(--color-text);">No forward secrecy in RSA key transport:</strong> The client encrypts a premaster secret with the server's public RSA key. The server decrypts it with its private key. Later compromise of that private key can expose recorded sessions established this way.</li>
           <li><strong style="color: var(--color-text);">Bleichenbacher variants:</strong> ROBOT (2017) reported vulnerable products from at least eight vendors and open source projects still vulnerable 19 years after the original paper, and the disclosure table has since reached 21 affected vendors and products. The oracle is hard to eliminate from real implementations.</li>
-          <li><strong style="color: var(--color-text);">TLS 1.3 fix:</strong> Static RSA key transport is gone. Certificate-based handshakes establish fresh keys with ephemeral finite-field or elliptic-curve Diffie-Hellman; PSK-only and PSK-with-(EC)DHE modes also exist.</li>
+          <li><strong style="color: var(--color-text);">TLS 1.3:</strong> Static RSA key transport is gone. RSA can authenticate the handshake through a signature while a separately negotiated exchange establishes session secrets. PSK-only and PSK-with-asymmetric-exchange modes also exist. See <a href="https://www.rfc-editor.org/rfc/rfc9846.html#section-2" target="_blank" rel="noopener noreferrer">RFC 9846 §2</a>.</li>
           <li><strong style="color: var(--color-text);">PKCS#1 v1.5 encryption:</strong> RFC 8017 explicitly marks RSA-PKCS1_V1_5 encryption as legacy. Use RSA-OAEP for any new RSA encryption.</li>
         </ul>
         <div class="citation">
@@ -1981,12 +1991,12 @@
 
       <!-- Shor's algorithm explanation -->
       <div class="card">
-        <h3 class="card-title">Shor's Algorithm — Why RSA Will Break</h3>
+        <h3 class="card-title">Shor's Algorithm — The Quantum Threat to RSA</h3>
         <ul style="color: var(--color-text-muted); line-height: 1.8; padding-left: 1.5rem; font-size: 0.9375rem;">
-          <li><strong style="color: var(--color-text);">Classical factoring:</strong> Best classical algorithm (GNFS) runs in sub-exponential time — about 2<sup>112</sup> operations for RSA-2048. Secure against classical computers.</li>
-          <li><strong style="color: var(--color-text);">Shor's algorithm:</strong> Reduces factoring to order-finding in polynomial time. Requires a fault-tolerant quantum computer with ~4,000 logical qubits for RSA-2048.</li>
-          <li><strong style="color: var(--color-text);">2026 timeline:</strong> No quantum computer currently capable of breaking RSA-2048. But "harvest now, decrypt later" — adversaries store encrypted traffic today to decrypt with future hardware.</li>
-          <li><strong style="color: var(--color-text);">Migration urgency:</strong> NIST published FIPS 203/204/205 in August 2024. Systems with &gt;10-year security requirements should migrate now.</li>
+          <li><strong style="color: var(--color-text);">Classical factoring:</strong> The general number field sieve is sub-exponential in the modulus length. NIST's 112-bit estimate for RSA-2048 is a comparison of attack costs, not an exact count of processor operations or a guarantee for poorly generated keys.</li>
+          <li><strong style="color: var(--color-text);">Shor's algorithm:</strong> Reduces factoring to quantum order-finding in polynomial time. Hardware costs depend on the circuit, error correction, and acceptable runtime. <a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener noreferrer">Gidney's 2025 resource estimate</a> gives under one million noisy physical qubits and under one week for RSA-2048 under its stated hardware assumptions. It is an estimate, not an executed break or an arrival date.</li>
+          <li><strong style="color: var(--color-text);">Harvest now, decrypt later:</strong> Recorded RSA key-transport sessions can be exposed if a future attacker recovers the decryption key. A signature alone is a different role: breaking a signing key enables forgery rather than directly decrypting a recorded conversation.</li>
+          <li><strong style="color: var(--color-text);">Migration:</strong> <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener noreferrer">NIST IR 8547 (October 2026)</a> describes transition dates and risk priorities. Consider both how long data must remain confidential and how long migration takes; a date in a transition plan does not predict when a quantum computer will exist.</li>
         </ul>
         <div class="alert alert-warn" role="note" style="margin-top: 1rem;">
           <span class="alert-icon" aria-hidden="true">🔭</span>

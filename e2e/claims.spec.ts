@@ -700,7 +700,7 @@ test('the RSA envelope copy distinguishes JWE and S/MIME from TLS 1.3 and native
   await openPanel(page, 5);
   const oraclePanel = await textOf(page, '#panel-5');
   expect(oraclePanel).toContain('Static RSA key transport is gone');
-  expect(oraclePanel).toContain('PSK-only and PSK-with-(EC)DHE modes also exist');
+  expect(oraclePanel).toContain('PSK-only and PSK-with-asymmetric-exchange modes also exist');
   expect(oraclePanel).not.toContain('Only ephemeral Diffie-Hellman (ECDHE) allowed');
 
   await openPanel(page, 6);

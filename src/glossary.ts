@@ -15,7 +15,7 @@ interface GlossEntry { term: string; def: string; }
 const GLOSSARY: Record<string, GlossEntry> = {
   trapdoor: {
     term: 'Trapdoor (one-way) function',
-    def: 'A computation that is easy to run forwards but effectively impossible to reverse — unless you hold a secret. RSA’s trapdoor is multiplication: multiplying two big primes into n is instant, but factoring n back into those primes is infeasible without knowing them.',
+    def: 'A function that is easy to compute and believed hard to invert without secret information. In RSA the public operation is m^e mod n; the private exponent d inverts it. Knowing the prime factors of n lets you derive d. Factoring is sufficient to break RSA, but not every attack on an RSA scheme needs to factor n.',
   },
   phi: {
     term: 'φ(n) — Euler’s totient',
