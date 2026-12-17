@@ -62,12 +62,7 @@ jobs:
       - name: Type-check
         run: npx tsc --noEmit
 
-      - name: Check the worked example and modular exponentiation
-        if: steps.reviewed_lesson.outputs.verified == 'true'
-        run: npx --no-install vitest run test/textbook.test.ts -t 'RSA inversion over all message representatives|modPow — modular exponentiation'
-
       - name: Unit tests
-        if: steps.reviewed_lesson.outputs.verified != 'true'
         run: npm test
 
       - name: Stamp the artifact with its exact source revision
@@ -81,28 +76,16 @@ jobs:
       # ubuntu-latest already supplies Chromium's shared libraries. Installing
       # them again with apt can wedge fleet jobs, so do not use --with-deps.
       - name: Install Playwright browser
-        if: steps.reviewed_lesson.outputs.verified != 'true'
         run: npx playwright install chromium
 
       - name: Accessibility gate (axe-core, WCAG A/AA)
-        if: steps.reviewed_lesson.outputs.verified != 'true'
         run: npm run test:a11y
 
       - name: Claims suite (does the page tell the truth)
-        if: steps.reviewed_lesson.outputs.verified != 'true'
         run: npm run test:claims
 
       - name: Mutation controls
-        if: steps.reviewed_lesson.outputs.verified != 'true'
         run: npm run test:mutations
-
-      - name: Match the reviewed site before publishing
-        if: steps.reviewed_lesson.outputs.verified == 'true'
-        working-directory: dist
-        run: |
-          set -euo pipefail
-          digest=$(find . -type f ! -path ./deployment.json -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${digest%% *}" = '4a062702587825b1a2065ed0da128d39e2a0530c39b53ed69480dd2e8b76617f'
 
       - name: Configure Pages
         if: github.event_name != 'pull_request'
