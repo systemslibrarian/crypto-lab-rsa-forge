@@ -1813,8 +1813,8 @@
         </div>
         <p class="panel-description">
           RSA security rests on the RSA problem: factoring n breaks it, but breaking RSA is not known to require 
-          factoring. Shor's algorithm (1994) factors integers in polynomial time on a quantum computer, breaking 
-          all RSA key sizes. NIST has finalized FIPS 203, 204, and 205; FIPS 206 remains in development,
+          factoring. Quantum computers already exist. Using Shor's algorithm (1994) against
+          deployed RSA keys would require a much larger, fault-tolerant machine than any publicly demonstrated. NIST has finalized FIPS 203, 204, and 205; FIPS 206 remains in development,
           HQC has been selected for standardization, and additional signature candidates remain under
           evaluation. Migration should begin now while that broader standards process continues.
         </p>
@@ -1996,7 +1996,7 @@
           <li><strong style="color: var(--color-text);">Classical factoring:</strong> The general number field sieve is sub-exponential in the modulus length. NIST's 112-bit estimate for RSA-2048 is a comparison of attack costs, not an exact count of processor operations or a guarantee for poorly generated keys.</li>
           <li><strong style="color: var(--color-text);">Shor's algorithm:</strong> Reduces factoring to quantum order-finding in polynomial time. Hardware costs depend on the circuit, error correction, and acceptable runtime. <a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener noreferrer">Gidney's 2025 resource estimate</a> gives under one million noisy physical qubits and under one week for RSA-2048 under its stated hardware assumptions. It is an estimate, not an executed break or an arrival date.</li>
           <li><strong style="color: var(--color-text);">Harvest now, decrypt later:</strong> Recorded RSA key-transport sessions can be exposed if a future attacker recovers the decryption key. A signature alone is a different role: breaking a signing key enables forgery rather than directly decrypting a recorded conversation.</li>
-          <li><strong style="color: var(--color-text);">Migration:</strong> <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener noreferrer">NIST IR 8547 (October 2026)</a> describes transition dates and risk priorities. Consider both how long data must remain confidential and how long migration takes; a date in a transition plan does not predict when a quantum computer will exist.</li>
+          <li><strong style="color: var(--color-text);">Migration:</strong> <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener noreferrer">NIST IR 8547 (October 2026)</a> describes transition dates and risk priorities. Consider both how long data must remain confidential and how long migration takes; a migration deadline tells us when to prepare, not when a quantum computer will be able to break RSA.</li>
         </ul>
         <div class="alert alert-warn" role="note" style="margin-top: 1rem;">
           <span class="alert-icon" aria-hidden="true">🔭</span>
