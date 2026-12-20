@@ -25,7 +25,7 @@ Primary references: [RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html), [NI
 - **Signing data to prove authenticity and integrity** — RFC 8017 gives RSA-PSS an essentially tight reduction to RSA inversion when the hash and mask-generation functions are treated as random oracles, making it the RFC's preferred RSA signature scheme for new systems.
 - **Wrapping symmetric keys for hybrid encryption** — RSA-OAEP is commonly used to transport an AES session key, since RSA plaintext is limited to modulus size minus padding overhead (k − 66 bytes for SHA-256).
 - **Legacy interoperability with systems that require RSA** — many existing protocols (TLS certificate signatures, S/MIME, PKCS#12) still mandate RSA support.
-- **Do NOT use RSA when post-quantum security is required** — Shor's algorithm breaks all RSA key sizes in polynomial time on a fault-tolerant quantum computer. Use ML-KEM (FIPS 203) for key encapsulation or ML-DSA (FIPS 204) for signatures instead.
+- **Do NOT use RSA when post-quantum security is required** — Shor's algorithm applies to RSA on a sufficiently capable quantum computer. Fault tolerance helps control errors. Q-Day for RSA would also require enough capacity and speed to compromise deployed keys in practice. Use ML-KEM (FIPS 203) for key encapsulation or ML-DSA (FIPS 204) for signatures instead.
 - Do NOT treat this as production cryptography — it is a teaching demo for understanding RSA and its attacks, not a hardened library.
 
 ## Live Demo
