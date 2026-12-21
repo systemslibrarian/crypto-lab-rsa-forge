@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1145/359340.359342",
+    "citation": "R. L. Rivest, A. Shamir, L. Adleman. A method for obtaining digital signatures and public-key cryptosystems. Communications of the ACM, 1978, pp. 120-126.",
+    "catalogId": "CL10132",
+    "checkedUtc": "2026-12-21",
+    "label": "Original RSA construction",
+    "note": "The original 1978 journal article."
+  },
+  {
+    "label": "RSA encoding and implementation specification",
+    "citation": "K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016.",
+    "doi": "10.17487/RFC8017",
+    "catalogId": "CL18904",
+    "checkedUtc": "2026-12-21",
+    "note": "The PKCS #1 specification for RSA encryption and signatures."
+  }
+]

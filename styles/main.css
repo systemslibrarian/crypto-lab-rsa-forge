@@ -1980,3 +1980,20 @@ footer {
 .rsa-extension a, .cve-card-text a { color: var(--c-primary); text-decoration: underline; }
 
 .oracle-mode-card { min-width: 0; overflow-wrap: anywhere; }
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  background: var(--c-bg-card);
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--c-text); text-decoration: underline; text-underline-offset: 0.12em; }
