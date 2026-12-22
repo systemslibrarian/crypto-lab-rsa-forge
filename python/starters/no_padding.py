@@ -7,11 +7,11 @@ oracle.intercept() gives you the copy for the next recipient, as a dictionary:
     "c"          the ciphertext, as decimal text
 You can call it three times per game, once for each recipient.
 
-In the first exercise there is no padding. The 14 characters of the message are read
+In the first exercise there is no padding. The 30 characters of the message are read
 as one large whole number, m = int.from_bytes(message, "big"), and for each recipient
 c = m ** 3 % n.
 
-Return the message as bytes. It has 14 characters: capital letters and digits.
+Return the message as bytes. It has 30 characters: capital letters and digits.
 """
 
 

@@ -81,7 +81,7 @@ class NumberTests(unittest.TestCase):
     def test_oaep_agrees_with_openssl_and_a_published_test(self):
         for copy in FIXTURE["oaep"]:
             n, seed = int(copy["n"]), bytes.fromhex(copy["seed"])
-            self.assertEqual(oracle.oaep_encode(MESSAGE, 80, seed).hex(), copy["encoded"])
+            self.assertEqual(oracle.oaep_encode(MESSAGE, 96, seed).hex(), copy["encoded"])
             self.assertEqual(oracle.encrypt(MESSAGE, n, "oaep", seed), int(copy["c"]))
         published = FIXTURE["published_oaep"]
         encoded = oracle.oaep_encode(published["message"].encode("ascii"), 256, bytes.fromhex(published["seed"]))
@@ -97,13 +97,13 @@ class NumberTests(unittest.TestCase):
         for bits in oracle.MODULUS_BITS.values():
             self.assertIn(oracle.fresh_modulus(bits).bit_length(), (bits - 1, bits))
         for copy in FIXTURE["no_padding"]:
-            self.assertIn(int(copy["n"]).bit_length(), (127, 128))
+            self.assertIn(int(copy["n"]).bit_length(), (255, 256))
 
     def test_three_copies_are_always_enough_and_two_never_are(self):
-        low, high = (int.from_bytes(character * 14, "big") for character in (b"2", b"Z"))
-        self.assertEqual((min(oracle.ALPHABET), max(oracle.ALPHABET), oracle.MESSAGE_LENGTH), ("2", "Z", 14))
-        self.assertLess(high**3, (2**126) ** 3)
-        self.assertGreater(low**3, (2**128) ** 2)
+        low, high = (int.from_bytes(character * 30, "big") for character in (b"2", b"Z"))
+        self.assertEqual((min(oracle.ALPHABET), max(oracle.ALPHABET), oracle.MESSAGE_LENGTH), ("2", "Z", 30))
+        self.assertLess(high**3, (2**254) ** 3)
+        self.assertGreater(low**3, (2**256) ** 2)
 
 
 class GameTests(unittest.TestCase):
@@ -118,10 +118,10 @@ class GameTests(unittest.TestCase):
             (as_bytes(M + (M >> 31)), "This is not the message"),
             (as_bytes(CUBE + 1), "This is not the message"),
             (MESSAGE + b"\n", "This is not the message"),
-            (MESSAGE[:13], "This is not the message"),
+            (MESSAGE[:29], "This is not the message"),
             (MESSAGE.lower(), "This is not the message"),
             (str(M).encode("ascii"), "This is not the message"),
-            (bytes(14), "This is not the message"),
+            (bytes(30), "This is not the message"),
         ):
             result = new_game().finish(answer)
             self.assertEqual((result.won, result.title), (answer == MESSAGE, title), answer)
@@ -131,7 +131,7 @@ class GameTests(unittest.TestCase):
         self.assertIn("three different numbers", new_game("oaep").finish(b"A").detail)
 
     def test_a_longer_answer_than_the_page_takes_stops_the_game(self):
-        longest = bytes(oracle.MAX_ANSWER - 14) + MESSAGE
+        longest = bytes(oracle.MAX_ANSWER - 30) + MESSAGE
         self.assertEqual((len(longest), new_game().finish(longest).title), (16_384, "Right number, but extra zero bytes"))
         with self.assertRaisesRegex(ValueError, "returned 16385 bytes, but an answer may have at most 16384"):
             new_game().finish(b"\x00" + longest)
@@ -140,7 +140,7 @@ class GameTests(unittest.TestCase):
         made = [oracle.fresh_broadcast("no-padding") for _ in range(100)]
         self.assertEqual(len({each.message for each in made}), 100)
         self.assertEqual(len({copy.n for each in made for copy in each.copies}), 300)
-        self.assertEqual({len(each.message) for each in made}, {14})
+        self.assertEqual({len(each.message) for each in made}, {30})
         self.assertEqual(set(b"".join(each.message for each in made)), set(oracle.ALPHABET.encode("ascii")))
         n = int(FIXTURE["oaep"][0]["n"])
         self.assertEqual(len({oracle.encrypt(MESSAGE, n, "oaep") for _ in range(20)}), 20)

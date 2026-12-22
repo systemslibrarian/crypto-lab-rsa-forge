@@ -37,7 +37,7 @@ export const noPadding: StudentExercise<Uint8Array> = {
   metric: { kind: 'recovery', explanation: RECOVERY_SUCCESS },
   card: {
     construction:
-      `Textbook RSA, which means RSA without padding. The ${MESSAGE_LENGTH} characters of the message are read as one large whole number m. For each recipient the lab calculates c = m³ mod n, where n is this recipient’s modulus. The moduli have ${bits('no-padding')}. This is far too small for real use, but you do not need to factor them.`,
+      `Textbook RSA, which means RSA without padding. The ${MESSAGE_LENGTH} characters of the message are read as one large whole number m. For each recipient the lab calculates c = m³ mod n, where n is this recipient’s modulus. The moduli have ${bits('no-padding')}. This is far too small for real use, but still too large for your program to factor. You do not need to factor them.`,
     game:
       'Each call of oracle.intercept() gives you the copy for the next recipient: the modulus n, the public exponent e = 3 and the ciphertext c. Return the message.',
     budget: BUDGET,
@@ -57,7 +57,7 @@ export const noPadding: StudentExercise<Uint8Array> = {
     title: 'Combine three remainders, then take an exact cube root',
     prediction: 'Every fresh game is won: 100% success, with three copies per game.',
     explanation:
-      'All three ciphertexts are remainders of the same number, m³, each for a different modulus. The Chinese Remainder Theorem combines them into one remainder for the product n₁·n₂·n₃. Because m is smaller than every modulus, m³ is smaller than this product. So nothing was cut off: the combined number is m³ itself, and its cube root is m. Two copies are not enough here, because m³ is larger than n₁·n₂. The cube root must be exact. A decimal number (float) keeps only about 16 digits, and m has 34. In the second exercise, new random bytes are added to every copy, so the three copies no longer hide the same number.',
+      'All three ciphertexts are remainders of the same number, m³, each for a different modulus. The Chinese Remainder Theorem combines them into one remainder for the product n₁·n₂·n₃. Because m is smaller than every modulus, m³ is smaller than this product. So nothing was cut off: the combined number is m³ itself, and its cube root is m. Two copies are not enough here, because m³ is larger than n₁·n₂. The cube root must be exact. A decimal number (float) keeps only about 16 digits, and m has 72. In the second exercise, new random bytes are added to every copy, so the three copies no longer hide the same number.',
   },
   createGame: () => createHastadBroadcastChallenge('no-padding'),
 };

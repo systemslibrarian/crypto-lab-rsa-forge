@@ -27,10 +27,14 @@ export type Padding = 'no-padding' | 'oaep';
 export const EXPONENT = 3n;
 /** One copy for each recipient, and one call of oracle.intercept() for each copy. */
 export const RECIPIENTS = 3;
-/** OAEP with SHA-256 needs 66 bytes next to the message, so its moduli must be larger: 80 bytes. */
-export const MODULUS_BITS: Readonly<Record<Padding, number>> = { 'no-padding': 128, oaep: 640 };
-/** 14 characters give a number m of 110 or 111 bits: smaller than one modulus, but m³ is larger than two. */
-export const MESSAGE_LENGTH = 14;
+/**
+ * Two primes of 128 bits are out of reach for a student's program. Two primes of 64 bits are not: Pollard's
+ * p - 1 method factors some of those moduli within the time limit, and then the attack is not needed.
+ * OAEP with SHA-256 needs 66 bytes next to the message, so its moduli must be larger: 96 bytes.
+ */
+export const MODULUS_BITS: Readonly<Record<Padding, number>> = { 'no-padding': 256, oaep: 768 };
+/** 30 characters give a number m of 238 or 239 bits: smaller than one modulus, but m³ is larger than two. */
+export const MESSAGE_LENGTH = 30;
 /** 32 characters that are easy to tell apart, so one random byte picks one without any bias. */
 export const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -132,7 +136,7 @@ export function explainRecovery(
   if (result.almost) {
     return {
       title: 'Very close, but not exact',
-      detail: 'Only the last digits of your number are wrong. Did you use a decimal number (float) for the cube root? A float keeps only about 16 digits, and m has 34. Use whole numbers (int) in every step. If you already do, check where your search for the cube root stops.',
+      detail: 'Only the last digits of your number are wrong. Did you use a decimal number (float) for the cube root? A float keeps only about 16 digits, and m has 72. Use whole numbers (int) in every step. If you already do, check where your search for the cube root stops.',
     };
   }
   return {

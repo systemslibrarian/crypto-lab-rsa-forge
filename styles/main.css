@@ -2026,6 +2026,8 @@ footer {
 #challenge .challenge-goal { margin-block: var(--space-2) var(--space-3); }
 /* A program must look exactly as it is typed. Without this, the font draws <= and -> as one sign. */
 #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+/* The result names the 30-character message, which has no space: on a small phone it must break inside the word. */
+#challenge .verdict p { overflow-wrap: anywhere; }
 /* The panel looks like the cards of the other tabs. */
 #panel-challenge {
   padding: var(--space-5);

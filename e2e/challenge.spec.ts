@@ -76,7 +76,7 @@ test.describe('Python Challenge, this lab', () => {
     await page.goto('./#challenge');
     expect(await wins(page, changed('m = cube_root(cube)', 'm = round(cube ** (1 / 3))'))).toBe(0);
     await expect(page.locator('#student-trial')).toContainText('Very close, but not exact');
-    await expect(page.locator('#student-trial')).toContainText('A float keeps only about 16 digits, and m has 34.');
+    await expect(page.locator('#student-trial')).toContainText('A float keeps only about 16 digits, and m has 72.');
     // The combined number without a cube root is named too.
     expect(await wins(page, changed('m = cube_root(cube)', 'm = cube'))).toBe(0);
     await expect(page.locator('#student-trial')).toContainText('This is m³, not m');
@@ -87,11 +87,11 @@ test.describe('Python Challenge, this lab', () => {
     await page.locator('#student-code').fill(SOLUTION);
     await page.locator('#student-step').click();
     await expect(page.locator('#student-trial')).toContainText('Message recovered', { timeout: 120_000 });
-    await expect(page.locator('#student-trial')).toContainText(/The message is "[A-HJ-NP-Z2-9]{14}"\. Your program read 3 of the 3 copies and had no private key\./);
+    await expect(page.locator('#student-trial')).toContainText(/The message is "[A-HJ-NP-Z2-9]{30}"\. Your program read 3 of the 3 copies and had no private key\./);
     const calls = page.locator('#student-trace .student-query');
     await expect(calls).toHaveCount(3);
     for (const [index, recipient] of [1, 2, 3].entries()) {
-      await expect(calls.nth(index)).toContainText(new RegExp(`recipient: ${recipient} ; n: \\d{38,39} ; e: 3 ; c: \\d+`));
+      await expect(calls.nth(index)).toContainText(new RegExp(`recipient: ${recipient} ; n: \\d{76,78} ; e: 3 ; c: \\d+`));
     }
   });
 

@@ -42,8 +42,8 @@ In Python, the number m of the first exercise is `int.from_bytes(message, "big")
 
 You may call it three times per game. `int(copy["n"])` turns the text into a whole number.
 
-Every game makes a new message of 14 characters (capital letters and digits) and three new keys. The
-moduli have 127 or 128 bits in the first exercise, and 639 or 640 bits in the second one, because OAEP
+Every game makes a new message of 30 characters (capital letters and digits) and three new keys. The
+moduli have 255 or 256 bits in the first exercise, and 767 or 768 bits in the second one, because OAEP
 needs more room. You win when you return exactly the secret message, as bytes. You have one answer per
 game.
 

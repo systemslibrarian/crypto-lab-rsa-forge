@@ -45,10 +45,10 @@ write and run Python in the page. It is at intermediate level and has two exerci
 
 | Exercise | How each of the three copies is encrypted | Expected result |
 | --- | --- | --- |
-| No padding | the message is one number m, and c = m³ mod n (127- or 128-bit moduli) | the attack recovers the message |
-| OAEP | the lab's OAEP encoding with 32 new random bytes first, then the cube (639- or 640-bit moduli) | the program from the first exercise should fail here |
+| No padding | the message is one number m, and c = m³ mod n (255- or 256-bit moduli) | the attack recovers the message |
+| OAEP | the lab's OAEP encoding with 32 new random bytes first, then the cube (767- or 768-bit moduli) | the program from the first exercise should fail here |
 
-Every game makes a new message of 14 characters and three new RSA keys with e = 3. The program calls
+Every game makes a new message of 30 characters and three new RSA keys with e = 3. The program calls
 `oracle.intercept()`, at most three times per game. Each call returns the copy for the next recipient:
 the modulus n, the exponent e and the ciphertext c. The numbers are decimal text, because they are
 larger than the page can send as numbers. The program returns the message as bytes.
@@ -62,10 +62,12 @@ Predicted from the sizes of the numbers, not from running the code:
 
 - The worked solution wins every game without padding. m is smaller than every modulus, so m³ is
   smaller than n₁·n₂·n₃, and the Chinese Remainder Theorem gives m³ exactly.
-- A control that reads only two copies wins no game. m³ always has more than 328 bits, and n₁·n₂ has
-  at most 256.
-- A cube root with a decimal number wins no game. A float keeps 53 bits, and m has 110 or 111.
+- A control that reads only two copies wins no game. m³ always has more than 712 bits, and n₁·n₂ has
+  at most 512.
+- A cube root with a decimal number wins no game. A float keeps 53 bits, and m has 238 or 239.
 - The starter returns the first ciphertext and wins no game.
+- Factoring a modulus instead does not help: its two primes have 128 bits each. With 64-bit primes, a short
+  program with Pollard's p - 1 method would factor some of the moduli within the time limit.
 - With OAEP the same solution wins no game, because the three ciphertexts come from the cubes
   of three different numbers. The larger moduli are not the reason: without padding, m³ would be smaller
   than one of them, and one copy would be enough.

@@ -13,8 +13,8 @@ from labkit.helpers import xor
 EXERCISES = ("no-padding", "oaep")
 E = 3
 RECIPIENTS = 3
-MODULUS_BITS = {"no-padding": 128, "oaep": 640}
-MESSAGE_LENGTH = 14
+MODULUS_BITS = {"no-padding": 256, "oaep": 768}
+MESSAGE_LENGTH = 30
 ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 SHA256_BYTES = 32
 MAX_ANSWER = 16_384  # the page takes at most this many bytes in one value

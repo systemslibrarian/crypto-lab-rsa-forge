@@ -79,18 +79,18 @@ async function attack(game: Game, count = 3): Promise<Uint8Array> {
 
 describe('the broadcast Challenge', () => {
   it('pins the sizes, and theory says that three copies are enough and two are not', () => {
-    expect([EXPONENT, RECIPIENTS, MESSAGE_LENGTH, MODULUS_BITS]).toEqual([3n, 3, 14, { 'no-padding': 128, oaep: 640 }]);
+    expect([EXPONENT, RECIPIENTS, MESSAGE_LENGTH, MODULUS_BITS]).toEqual([3n, 3, 30, { 'no-padding': 256, oaep: 768 }]);
     expect(ALPHABET).toBe('ABCDEFGHJKLMNPQRSTUVWXYZ23456789');
-    // The smallest and the largest message, and the smallest and the largest modulus of 127 or 128 bits.
-    const [low, high] = [encodeMessage('2'.repeat(14)), encodeMessage('Z'.repeat(14))];
-    const [smallest, largest] = [1n << 126n, 1n << 128n];
+    // The smallest and the largest message, and the smallest and the largest modulus of 255 or 256 bits.
+    const [low, high] = [encodeMessage('2'.repeat(30)), encodeMessage('Z'.repeat(30))];
+    const [smallest, largest] = [1n << 254n, 1n << 256n];
     expect(high).toBeLessThan(smallest);
     expect(high ** 3n).toBeLessThan(smallest ** 3n);
     expect(low ** 3n).toBeGreaterThan(largest ** 2n);
-    expect([low, high].map((value) => value.toString().length)).toEqual([34, 34]);
+    expect([low, high].map((value) => value.toString().length)).toEqual([72, 72]);
     // The larger moduli of the second exercise are not what stops the attack: without padding, m³ is below even one.
     expect(high ** 3n).toBeLessThan(1n << BigInt(MODULUS_BITS.oaep - 2));
-    // OAEP with SHA-256 needs 2 × 32 + 2 bytes: the message fills an 80-byte modulus completely.
+    // OAEP with SHA-256 needs 2 × 32 + 2 bytes: the message fills a 96-byte modulus completely.
     expect(MODULUS_BITS.oaep / 8 - 2 * 32 - 2).toBe(MESSAGE_LENGTH);
   });
 
@@ -115,7 +115,7 @@ describe('the broadcast Challenge', () => {
     expect(new TextDecoder().decode(await oaepDecode(fromHex(published.encoded)))).toBe(published.message);
     for (const [index, { key, c }] of fixtureBroadcast('oaep').copies.entries()) {
       const { seed, encoded } = fixture.oaep[index]!;
-      const EM = bigintToBytes(modPow(c, key.d, key.n), 80);
+      const EM = bigintToBytes(modPow(c, key.d, key.n), 96);
       expect(EM).toEqual(fromHex(encoded));
       expect(new TextDecoder().decode(await oaepDecode(EM))).toBe(fixture.message);
       const mask = await mgf1(EM.slice(33), 32);
@@ -167,7 +167,7 @@ describe('the broadcast Challenge', () => {
       for (const [index, { key }] of copies.entries()) {
         expect(key.e).toBe(3n);
         expect([MODULUS_BITS[padding] - 1, MODULUS_BITS[padding]]).toContain(bitLen(key.n));
-        if (padding === 'oaep') expect(new TextDecoder().decode(await oaepDecode(bigintToBytes(numbers[index]!, 80)))).toBe(message);
+        if (padding === 'oaep') expect(new TextDecoder().decode(await oaepDecode(bigintToBytes(numbers[index]!, 96)))).toBe(message);
         else expect(numbers[index]).toBe(encodeMessage(message));
       }
       expect(new Set(numbers).size).toBe(padding === 'oaep' ? 3 : 1);
@@ -187,14 +187,14 @@ describe('the broadcast Challenge', () => {
     const counts = new Map<string, number>();
     const messages = Array.from({ length: 4_000 }, freshMessage);
     for (const message of messages) {
-      expect(message).toHaveLength(14);
+      expect(message).toHaveLength(30);
       for (const character of message) counts.set(character, (counts.get(character) ?? 0) + 1);
     }
     expect([...counts.keys()].sort()).toEqual([...ALPHABET].sort());
-    // 56,000 characters, 1,750 of each kind expected, with a standard deviation of 41.
-    for (const amount of counts.values()) expect(Math.abs(amount - 1_750)).toBeLessThan(330);
+    // 120,000 characters, 3,750 of each kind expected, with a standard deviation of 60.
+    for (const amount of counts.values()) expect(Math.abs(amount - 3_750)).toBeLessThan(480);
     expect(new Set(messages.map((message) => message[0])).size).toBe(32);
-    expect(new Set(messages.map((message) => message[13])).size).toBe(32);
+    expect(new Set(messages.map((message) => message[29])).size).toBe(32);
   });
 
   it('is won by the exact message and by nothing else', () => {
@@ -218,7 +218,7 @@ describe('the broadcast Challenge', () => {
   it('gives no win for a copy, a constant answer or a guess', async () => {
     for (const padding of PADDINGS) {
       const { n, c } = await intercept(await fixtureGame(padding));
-      for (const answer of [minimal(BigInt(c)), minimal(BigInt(n)), text(c), new Uint8Array(0), new Uint8Array(14), new Uint8Array(16_384), text('A'.repeat(14))]) {
+      for (const answer of [minimal(BigInt(c)), minimal(BigInt(n)), text(c), new Uint8Array(0), new Uint8Array(30), new Uint8Array(16_384), text('A'.repeat(30))]) {
         expect((await finish(await fixtureGame(padding), answer)).won).toBe(false);
       }
     }
@@ -229,12 +229,12 @@ describe('the broadcast Challenge', () => {
       explainRecovery(answer, evaluateRecovery(answer, fixture.message), fixture.message, padding, copiesRead);
     expect(say(text(fixture.message))).toEqual({
       title: 'Message recovered',
-      detail: 'The message is "SENT2THREEKEYS". Your program read 3 of the 3 copies and had no private key.',
+      detail: 'The message is "THESAMELETTERWASSENT2THREEKEYS". Your program read 3 of the 3 copies and had no private key.',
     });
-    expect(say(new Uint8Array(0))).toEqual({ title: 'No message', detail: 'You returned no bytes. The message has 14 characters.' });
+    expect(say(new Uint8Array(0))).toEqual({ title: 'No message', detail: 'You returned no bytes. The message has 30 characters.' });
     expect(say(Uint8Array.of(0, ...text(fixture.message)))).toEqual({
       title: 'Right number, but extra zero bytes',
-      detail: 'Your answer has 1 zero byte in front of the message. Return only the 14 bytes of the message.',
+      detail: 'Your answer has 1 zero byte in front of the message. Return only the 30 bytes of the message.',
     });
     expect(say(Uint8Array.of(0, 0, ...text(fixture.message)), 'oaep').detail).toContain('has 2 zero bytes in front');
     expect(say(minimal(CUBE))).toEqual({
@@ -243,7 +243,7 @@ describe('the broadcast Challenge', () => {
     });
     const close = say(minimal(M + 1n));
     expect(close.title).toBe('Very close, but not exact');
-    expect(close.detail).toContain('A float keeps only about 16 digits, and m has 34.');
+    expect(close.detail).toContain('A float keeps only about 16 digits, and m has 72.');
     expect(close.detail).toContain('check where your search for the cube root stops');
     const wrong = say(text('A'), 'no-padding', 2);
     expect(wrong.title).toBe('This is not the message');
@@ -267,7 +267,7 @@ describe('the broadcast Challenge', () => {
   it('stops the game when an answer is not bytes', async () => {
     const game = await fixtureGame();
     for (const [wrong, says] of [
-      ['SENT2THREEKEYS', /returned text, but it must return bytes/],
+      ['THESAMELETTERWASSENT2THREEKEYS', /returned text, but it must return bytes/],
       [7, /returned a number, but it must return bytes/],
       [[83, 69], /returned a list, but it must return bytes/],
       [null, /must return the message as bytes/],
@@ -299,7 +299,7 @@ describe('the broadcast Challenge', () => {
         copies: fixtureBroadcast(padding).copies.map(({ key, c }, index) => ({ recipient: index + 1, n: key.n.toString(), e: 3, c: c.toString() })),
         copies_read: 2,
         returned: '4e4f',
-        secret_message: 'SENT2THREEKEYS',
+        secret_message: 'THESAMELETTERWASSENT2THREEKEYS',
       });
       expect(outcome.queries).toHaveLength(2);
     }

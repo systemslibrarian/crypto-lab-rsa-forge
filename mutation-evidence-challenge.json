@@ -1,362 +1,362 @@
 {
-  "recordedAt": "2026-12-22T06:42:53.493Z",
+  "recordedAt": "2026-12-22T12:39:07.435Z",
   "testFile": "test/hastad-broadcast.test.ts",
-  "sourceSha256": "34c791123e9140aa8b7f6d7745ef873d7002a77ab2da716e3925ad5799f72fcf",
-  "baselineArtifactSha256": "56a010e471e41aa1db618ea5ced7d45b4d6ef684c84d14e9186e11f327105026",
-  "restoredArtifactSha256": "56a010e471e41aa1db618ea5ced7d45b4d6ef684c84d14e9186e11f327105026",
+  "sourceSha256": "7b9ee9d161d7d76f3166f09a3b0f621d751bb96fed07170d653626e399cada38",
+  "baselineArtifactSha256": "ce9899e98331655a9bcb057f6c9460658535415d6246db2e8ac971eff696683f",
+  "restoredArtifactSha256": "ce9899e98331655a9bcb057f6c9460658535415d6246db2e8ac971eff696683f",
   "mutations": [
     {
       "name": "every answer is reported as a win",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "75eccae1bad1d8b2eb946957638251c92f715209ca10368030e34d0e433d6ecc",
+      "artifactSha256": "670c150ef4e29cae8fe0c4d99e94b8045ecafd2cce7ff68aca109d26aba8fc34",
       "failedTest": "gives no win for a copy, a constant answer or a guess"
     },
     {
       "name": "no answer is reported as a win",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "d35503b7177f5844fae99146c4d8a66413a0bd6cea3f96a1b5231d1f5eae7931",
+      "artifactSha256": "2bb27d401a4f825f8dc4346ddeb4bc51948982a6da9e10bfc16866ec076d7016",
       "failedTest": "the attack wins fresh games without padding, and two copies are never enough"
     },
     {
       "name": "zero bytes in front of the message still win",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "8f7e7f56a295cd03bee6d0ad495d80abe93310a047a535f1e6206e1fdc4e398c",
+      "artifactSha256": "bc76ad2248bfb692a92a2731592f9feecc942bf5ecb2bca685b99d244215d9c5",
       "failedTest": "is won by the exact message and by nothing else"
     },
     {
       "name": "only the length is compared",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "c0670af66518b23ea99d8b0937d234f88a71850afc1318e707d6508be66d120f",
+      "artifactSha256": "0540484119b5033aa8b7ff8bfe96f78d4b21e386b7111e684530ee741befe5ec",
       "failedTest": "is won by the exact message and by nothing else"
     },
     {
       "name": "a number that is almost right wins",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "f03bff0d31a60edcafce0c4b284026e86b389490cd226afd981c4794ea5e1407",
+      "artifactSha256": "31cba03804ac4589fb9c5013dae5a8ff87fa1d45b71e51fe8eaa4f7f6ce38669",
       "failedTest": "is won by the exact message and by nothing else"
     },
     {
       "name": "the cube wins without a cube root",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "082e7633aebbcc7327fe12f82b1e84fe249c5613c1fb7d373a1a63fd04a0d8bb",
+      "artifactSha256": "34958b68d9eb7b345c4798aea32372669e622d742b0bd179e98d27bda86f28c0",
       "failedTest": "is won by the exact message and by nothing else"
     },
     {
       "name": "the cube is not noticed",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "21e305eadc07faf71172a170ed68a593fbc623074fd2c8b0631018db41496562",
+      "artifactSha256": "0e784a5fd9f1dd10a8556d627fefe16853227a960a8b156656d18369f2e73495",
       "failedTest": "is won by the exact message and by nothing else"
     },
     {
       "name": "the square is taken for the cube",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "01a39e1df01395bdd81544a4590519c3ed71c79fbc7729288a14a720b25a5d3f",
+      "artifactSha256": "ad7b271a7cd655362abf49778be64e1dacfd7555aef796f5bb41f4b88a547b1d",
       "failedTest": "is won by the exact message and by nothing else"
     },
     {
       "name": "the exact message is also called almost right",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "3b12ee9d2e255daea0b683e739a04af63d8ddc4ae21111fe00cbd84928fd90ea",
+      "artifactSha256": "13f6129f1a445c4f966eb53293eaf22c54120093b23b7b3450cd66fafca2decb",
       "failedTest": "is won by the exact message and by nothing else"
     },
     {
       "name": "almost right is taken too widely",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "f37fc58d50726249aa968beede0c5d4fa7017a08c587b1394d5ddccfc771fbe0",
+      "artifactSha256": "68d1f47f2f4dec6ed0750cb8dbb274ccb32191912258088d4073385280b32c27",
       "failedTest": "is won by the exact message and by nothing else"
     },
     {
       "name": "almost right is taken too narrowly",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "c709e4254495e74fbcd3e7760308719f58a0f8506f4ccf960012dbe50c428c74",
+      "artifactSha256": "0863f1feb873c3889b78b75fa1dd4993677d3e0966b73b86903d5de25990e3fd",
       "failedTest": "is won by the exact message and by nothing else"
     },
     {
       "name": "a number below m is never almost right",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "c9e95a8cbacfdcb30e28b5b8b16302936245fb6c4670267a8d9154749560541f",
+      "artifactSha256": "0438e377fc4e6902472003974887dd221a7a45a9ba7c6ce30b1c50280d761646",
       "failedTest": "is won by the exact message and by nothing else"
     },
     {
       "name": "the extra zero bytes are miscounted",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "a2178df9655de15721e07d585f73060400cd871dc26f1c4b4cd0a8abea840ffe",
+      "artifactSha256": "cf14ffa84efe00b17d1831cc8ed560018260647308b9e33df2d0c70ec7f7fed3",
       "failedTest": "is won by the exact message and by nothing else"
     },
     {
       "name": "a larger public exponent",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "0dbbb9c1d01fba639b2d2413e149d0411b489b96838d6da9063d740d01b9b89e",
+      "artifactSha256": "588d63fe32d278d87c62f6547da9a0ecd28aeaefd2d015d86dd8efbdee29e303",
       "failedTest": "pins the sizes, and theory says that three copies are enough and two are not"
     },
     {
       "name": "only two recipients",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "f98756e9536c47bc35fa2f76a30849cd4b575a61da18b7ca7aebfdecb2424cf2",
+      "artifactSha256": "a8745eb9babc50b145f10fcf30d47bc6b3450a9b7dd1bfd0bc6e58113924fce2",
       "failedTest": "pins the sizes, and theory says that three copies are enough and two are not"
     },
     {
       "name": "larger moduli without padding",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "a7ead631167342a5345dd7cd8a11bb7eca2ba66920b899aecc144514ecff23c0",
+      "artifactSha256": "45422dfddafa9fdd0bfae4bf193a964b7692926d569e4e9b86e10b09631e0dd8",
       "failedTest": "pins the sizes, and theory says that three copies are enough and two are not"
     },
     {
       "name": "larger moduli with OAEP",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "d81f5f64d37a23b310dffbde554643372f7566ed83cf2f91c72dd6b63cbd592a",
+      "artifactSha256": "0641c8a4e894f2cf8a2be8441094f9e875033a2e867c0226c82fa4848d6f6e4a",
       "failedTest": "pins the sizes, and theory says that three copies are enough and two are not"
     },
     {
       "name": "a shorter message",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "bc7a24464bcfa133ce64398c5f8e829e2d29ee22f88fd823ccab3afe7d37c2e1",
+      "artifactSha256": "96fc029438d57dc8d4bae30351616116b16182f3350f9cd1b4fb0dee84313671",
       "failedTest": "pins the sizes, and theory says that three copies are enough and two are not"
     },
     {
       "name": "other characters in the message",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "c6684507a6dd01287b423f57118c28cf3ef94efb882326ee0967c37ecee7b0b9",
+      "artifactSha256": "16f0e283331d7083ea1f65e6cde32d5f33ce932d16ff144bff8761d98ff1e03d",
       "failedTest": "pins the sizes, and theory says that three copies are enough and two are not"
     },
     {
       "name": "both exercises have no padding",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "39fea476b91eb1ce8a13d21ed359e55a13d52afbc46668c33a27f8868565ad37",
+      "artifactSha256": "9949842aada20d2a25f1dd399cf117d6e8923b3757b3d1e11904e6595598e306",
       "failedTest": "the same attack wins no game with OAEP"
     },
     {
       "name": "both exercises use OAEP",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "0bc083fc762f2249d92dc81cb9c616cd494222fc266fbc69573fce3195b25392",
+      "artifactSha256": "91e5cdae2071c7d393916f052ad6764c29e09574ee2bec416bff8c97ac51789b",
       "failedTest": "agrees with OpenSSL and bc about every number of the attack"
     },
     {
       "name": "all copies have the same OAEP bytes",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "726bbb7eaaef169fc77e0d6672608d468d17b1c16ec66206d3ec7e3f52d9f112",
+      "artifactSha256": "5d8c40f6f2be3728eadc70b8a31064c6f3effda752fdcf3c6a7a0bfb7d557c01",
       "failedTest": "encrypts the same number three times without padding, and three different numbers with OAEP"
     },
     {
       "name": "the keys have another exponent than the page says",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "3babd352b0f9feaa58f0b74548c13e99d778ae422ab4672f5911bd9c01fb2650",
+      "artifactSha256": "38c85dacb5cb9728babe53e05c13d68fbe262c48ad4f7eb3f2ec7da2e4da6a7d",
       "failedTest": "encrypts the same number three times without padding, and three different numbers with OAEP"
     },
     {
       "name": "the keys have another size than the page says",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "35ceefbd7093c090d244a427513b6fcdc8923f11721559f75e3d87ad5499f51d",
+      "artifactSha256": "1ed6a0293d9a69df65ae2cc493552725fbdc356592feef40bb3356d1cbee39c3",
       "failedTest": "encrypts the same number three times without padding, and three different numbers with OAEP"
     },
     {
       "name": "every game has the same message",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "325f58875953ff9673ed6c6e9d1daf8dfdfe97b2fdafc7e20dded042664db8fa",
+      "artifactSha256": "e3ec91de4742ca0e14d83e82937473d6c2b2cecdbc6415aee7df02a54ddc40fa",
       "failedTest": "makes a new message and three new keys for every game"
     },
     {
       "name": "the first broadcast is used for every game",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "c764ff313ff8a82ca86db97c8436e79e57ce6ea6ebedf0b0f476fb76f98047fe",
+      "artifactSha256": "df21a88a63f631114c4455de9b51a9eb0ff7ea04f280bc8d6c81757cece8d921",
       "failedTest": "makes a new message and three new keys for every game"
     },
     {
       "name": "one key for all games",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "df9c129e4432264da71d551687e47cd4236682208e65e1b3a382d93aaa42ede4",
+      "artifactSha256": "4d5f074b3fc8cec49cd52804db9ada055e09668062984438d449e97d5bcfc744",
       "failedTest": "makes a new message and three new keys for every game"
     },
     {
       "name": "all three recipients have the same key",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "c6ac2c8126db22b1b956b797ba19dcc9b95ce6bcf48fa4a5c5c0fa3f86e9e293",
+      "artifactSha256": "168718e1f8b548f203ca855a3de4f6feba68f42a1c6e43ce76e06c991d34b8c7",
       "failedTest": "makes a new message and three new keys for every game"
     },
     {
       "name": "the characters are not random",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "5a2e456f16d31e367ee0fc98923192f28493520a8333b39ce237a1d445cf3024",
+      "artifactSha256": "997e91a2bc15fa45b580449b5732b86024f065871361342cf4b7e67006403281",
       "failedTest": "draws every character of the message with the same chance"
     },
     {
       "name": "only half of the characters are used",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "e7ebb5d05424f308b5639d338defd6d4e112a6fc8c2df0e9d89adb5d8720acc3",
+      "artifactSha256": "13a0cbe7b4e494f8eb84ab1816c0155b7caf923f781d402b8a4ce9016bb430b7",
       "failedTest": "draws every character of the message with the same chance"
     },
     {
       "name": "some characters are drawn more often",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "2b0aab63515ce2d9d10748f6b10323abeb419f5b7859069934b74c2bf8e7dee7",
+      "artifactSha256": "44f96972f092030c3337ae83d044296a45f07779a75437eebea28922a4863b3c",
       "failedTest": "draws every character of the message with the same chance"
     },
     {
       "name": "a copy gives the message away",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "794d2b538ce3ba034284134ba7908395912704eee6239a47668c8aa15f8d945f",
+      "artifactSha256": "68a19fc8b8ce5174009671b45a79f9452c928c2b609a568c290278c6df413ea3",
       "failedTest": "gives one copy per call, in order, and nothing that is secret"
     },
     {
       "name": "a copy gives the private exponent away",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "a73ba304dd4dce9b4ade2c37c0471639ebdffb34887ac66f5c1e758f6db380ca",
+      "artifactSha256": "6f661f1022ad5717759106909e43c19b7e6dc439cade81ea8c2a5c1d9fdc8c71",
       "failedTest": "gives one copy per call, in order, and nothing that is secret"
     },
     {
       "name": "every call returns the first copy",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "af997889d7830148a3ed100f49554e5cac4abe59a53eb5c9fba035e944068228",
+      "artifactSha256": "004846659dd44fd2c1175a9df976258137c68cd4b1478a5d38699a9753cc3049",
       "failedTest": "gives one copy per call, in order, and nothing that is secret"
     },
     {
       "name": "the modulus and the ciphertext change places",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "ffeb7223a535fbd96501bcb89c461b48c7af3a27876a9fcb323dbe86cfce097d",
+      "artifactSha256": "ae9fad4eef3566573feb3b88c1c0bbfe32fd74d543d27997eba9561183327499",
       "failedTest": "gives one copy per call, in order, and nothing that is secret"
     },
     {
       "name": "a copy names another public exponent",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "3acc73a410e7c7766c7c276b2a2e2564cf68f50bb4e1256120bcea701b35af81",
+      "artifactSha256": "9ab6b686dc205852908204a6c6e4f15693a59256939de0002d345f62e815fc08",
       "failedTest": "gives one copy per call, in order, and nothing that is secret"
     },
     {
       "name": "the recipients are counted from 0",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "678e45c930c7a6c420f10b91d4711c8ea40d8cfb5bfba02df869a4ab219e6061",
+      "artifactSha256": "9bac1d0dda623b9d04c667d5b6eeb4a34939163c6667b60f7249c12bbc65bbb9",
       "failedTest": "gives one copy per call, in order, and nothing that is secret"
     },
     {
       "name": "a fourth call is allowed",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "027d7358eb3e57da7268d32c0cf756d6d33d54da74f84379aeba97dba842d75e",
+      "artifactSha256": "d3c88ff21904028c8ccb3d2dead14499bb62653a3529e4208b6166b78fa571c6",
       "failedTest": "stops the game on a fourth call or on an argument"
     },
     {
       "name": "the calls are not counted",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "30baa99a95aa793bffb50e26aaccdf2af8a4ec527bd81eaf533ee784d95bc402",
+      "artifactSha256": "71444cc5e26dfbc080bbff790e62cdbcca76ab0a821ed80204427bef8b74ee07",
       "failedTest": "stops the game on a fourth call or on an argument"
     },
     {
       "name": "an argument is accepted",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "9deca3524e8152141c7a47d286bfa7355941e1fb1723a97618bbef9a4142b4de",
+      "artifactSha256": "ddacc035b7b4701104ff25c70475773f6af2933408310230a15e6f693a93a0de",
       "failedTest": "stops the game on a fourth call or on an argument"
     },
     {
       "name": "a list with something in it counts as no argument",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "0a1626af3c823a1d7b133e3b43d6865a59ca2c071092ae2b60a49db8cc20835c",
+      "artifactSha256": "77de2ffaf101050985c9118b42b08a18a84171cba396c09ac4684e3de948e16b",
       "failedTest": "stops the game on a fourth call or on an argument"
     },
     {
       "name": "an empty argument is refused",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "36ff493bf24b06d99bb4419b9574319c12d1c4d0d9655cbf3750f361fc0da28c",
+      "artifactSha256": "6f231af033089f0494411e8a3e48794dd4b2fd852f16fd9ff78314bc8b04a3ff",
       "failedTest": "gives one copy per call, in order, and nothing that is secret"
     },
     {
       "name": "returned text is not named",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "947f22025045fa94f685bbe1a72cf59a44a7abbd21d514e8e18e9789a8f81aaa",
+      "artifactSha256": "50ea6b5dc29d5dd5240525d38a825c40c98bbe369cab84935d585d5312aae223",
       "failedTest": "stops the game when an answer is not bytes"
     },
     {
       "name": "returned text is accepted",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "71a1384f8d07b1164f17aaec948944952e683e62f4612424e28fa1942bfec683",
+      "artifactSha256": "40d4bcdfbcb875b65d68152107897e2c2541d605896f295687689b07ab5e88c2",
       "failedTest": "stops the game when an answer is not bytes"
     },
     {
       "name": "a returned number is not named",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "ba896d59b1c59a5ee4d59af2aa32e1ce83582500061813b69a7169b23979539c",
+      "artifactSha256": "b92861405b06cc5a495ae0862f6319973cf99bbc693c69fb059b6b46eff0fef0",
       "failedTest": "stops the game when an answer is not bytes"
     },
     {
       "name": "a returned list is accepted",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "010a3e4442ed29ddd9e834737fa6e8ef08173d314d0b68607fe13b4ff157ec6a",
+      "artifactSha256": "b92239ad7d0935df3affdb646c595da2eb277ca4d055db278ddb33f4640aeef6",
       "failedTest": "stops the game when an answer is not bytes"
     },
     {
       "name": "a missing answer counts as an empty message",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "2138d0cfdb88503b74fa22bb1e6747fe1823b42b66ca3d86ffe39dabbd6237d2",
+      "artifactSha256": "20f8ea2de12efdfb5a4a591fd5282d560bfa697bc7e319dd118333b17f932979",
       "failedTest": "stops the game when an answer is not bytes"
     },
     {
       "name": "an empty answer is not named",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "6f767947499a645ec3a56a9dc8a35c6787a6f4dd5cbbbd8f4a1420acc9900774",
+      "artifactSha256": "bc8cf92cfc5b065c1a02341de9830d31c364b0af4c22c0111e0c1e29933fc25a",
       "failedTest": "names the first thing that went wrong in plain words"
     },
     {
       "name": "the extra zero bytes are not explained",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "a9debe12345eb8b4f15332c00ee659eb1a0fdb397a18e70c9cd98a89b786f96a",
+      "artifactSha256": "09c6cf4f5f9d5f14d9304c91b7c562e44d5fd4b92f764e167dd9ea23ce792445",
       "failedTest": "names the first thing that went wrong in plain words"
     },
     {
       "name": "the OAEP explanation is lost",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "edb89b7d753eb579c87b2969a451ceaa0ce3b7104802acb22ed0f4c8399446c0",
+      "artifactSha256": "668889d27f5ef7ee146551a665cd6487d258bf1b354e10f1b8d307396cd92efd",
       "failedTest": "names the first thing that went wrong in plain words"
     },
     {
       "name": "the missing cube root is not explained",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "1f51d5d12e29c557e049c88627840c6cf9362832d7f7d83caf10c39df49751e0",
+      "artifactSha256": "31e7a87554dabb2cda1de9df0128fdcd4b2fb58707744d5f9fbdb554e589b846",
       "failedTest": "names the first thing that went wrong in plain words"
     },
     {
       "name": "the rounding error is not explained",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "db4a2b8c23fd7ead90f6fdc7e85beaeb9a338bc00d803289a726c9f6349df340",
+      "artifactSha256": "c735423298e0e03800e15de4087b971054532295866f531081dfdf15d0a910e8",
       "failedTest": "names the first thing that went wrong in plain words"
     },
     {
       "name": "the copies of a win are miscounted",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "7f000f6f342f021e2569a14805b8f0d1fdb0240587ab82d07384fc9e273f9aac",
+      "artifactSha256": "6ca619c0f34f7de480d16245ed4cb5d70d0bffa8231f95f4e5a598b17c746304",
       "failedTest": "names the first thing that went wrong in plain words"
     },
     {
       "name": "the copies of a loss are miscounted",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "e04b2a9c973c8e52a7e790dacc96ed6f002515a526504837808c4f1e726a677a",
+      "artifactSha256": "c0e88e168363bf3bd328286ac2793c5f166656da7f8fc64910d28d5a1d788205",
       "failedTest": "names the first thing that went wrong in plain words"
     },
     {
       "name": "the record names the wrong exercise",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "7d3f662968534549b535acfce8a2d680ca8ad7753aafc35824b174d77cef258c",
+      "artifactSha256": "ef5b4906f0630d33cfc5c58d53d658e1ffa3b7dea3a3c35f72c4169b5f42985b",
       "failedTest": "records the copies, the answer and the secret message"
     },
     {
       "name": "the record numbers the copies wrongly",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "ead5e55378cf8d51e780390dd712017f84d14c37f41a23b5c44fd6cbb3e084b9",
+      "artifactSha256": "49677ad8855d1450275dc99060580169875c7084f97ee9d0f05383c118d39a7f",
       "failedTest": "records the copies, the answer and the secret message"
     },
     {
       "name": "the record miscounts the copies that were read",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "d1c2b59f9cd159d2cbb0a72b6a42e949c06e56cfe7d07ef5cd0fc7502e9a41b4",
+      "artifactSha256": "b95f0ab423adf3cceea58aa8cb7386720aa5cc2595a7796635b8cf0a06143214",
       "failedTest": "records the copies, the answer and the secret message"
     },
     {
       "name": "the record hides the answer",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "140a89b7e1d18a9b4150d63ffb47ade46169ab11eaf3e66aacc8d1fe9bd861bd",
+      "artifactSha256": "c8d78969047dc3c071d51bc8602055b3e160ac5464658360faefb3e762bdae43",
       "failedTest": "records the copies, the answer and the secret message"
     },
     {
       "name": "the record hides the secret message",
       "file": "src/challenge/hastad-broadcast.ts",
-      "artifactSha256": "a79ee5925c7b38d4b8f10c6020ea1164e2166764c956de9871cbe40761085ca2",
+      "artifactSha256": "d774f02c26bc8f7e36e47330b12ac3bc2b9e5a78d965fc14c278fcff6d953162",
       "failedTest": "records the copies, the answer and the secret message"
     }
   ],
