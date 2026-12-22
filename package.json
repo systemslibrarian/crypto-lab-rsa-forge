@@ -8,8 +8,13 @@
     "build": "npm run reading:check && npm run test:maintenance && npm run test:publish-request && tsc --noEmit && vite build",
     "preview": "vite preview",
     "deploy": "gh workflow run pages.yml --repo systemslibrarian/crypto-lab-rsa-forge --ref main",
-    "test": "vitest run",
+    "test": "npm run test:python && npm run test:unit --",
+    "test:unit": "vitest run",
+    "test:python": "python3 -B -m unittest discover -s python/tests",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
     "test:a11y": "playwright test --project=a11y",
+    "test:challenge": "playwright test --project=challenge",
+    "pretest:claims": "npm run test:challenge",
     "test:claims": "playwright test --project=claims",
     "test:e2e:all": "playwright test",
     "test:maintenance": "node --test tests/maintenance-controls.node.mjs",
@@ -21,6 +26,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "^1.64.1",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "typescript": "^5.4.2",
     "vite": "^8.3.5",
     "vitest": "^5.1.0"

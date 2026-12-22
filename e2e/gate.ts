@@ -312,7 +312,12 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // Top frame only: init scripts also run in the Challenge's sandboxed Python frame, which has
+  // no storage, so touching localStorage there throws and would be reported as a page error.
+  await page.addInitScript((t) => {
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -330,6 +335,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
     await expect(page.locator(`#panel-${n}`)).toBeHidden();
     await expect(page.locator(`#tab-${n}`)).toHaveAttribute('aria-selected', 'false');
   }
+  // The last tab is the Python Challenge, which is empty until its tab is first opened.
+  await expect(page.locator('.tab-btn')).toHaveCount(10);
+  await expect(page.locator('#tab-challenge')).toHaveAttribute('aria-selected', 'false');
+  await expect(page.locator('#panel-challenge')).toBeHidden();
+  await expect(page.locator('#challenge')).toBeEmpty();
 
   // ── The two things that DO run on mount ─────────────────────────────────
   // `initTextbookPanel` generates a fresh ~40-bit semiprime and reveals the
@@ -800,6 +810,7 @@ async function openPanel(page: Page, n: number): Promise<void> {
   for (const other of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
     if (other !== n) await expect(page.locator(`#panel-${other}`)).toBeHidden();
   }
+  await expect(page.locator('#panel-challenge')).toBeHidden();
 }
 
 /**
@@ -1261,4 +1272,24 @@ export async function driveExtensions(page:Page,label:string):Promise<void>{
   await page.locator('#seifert-xbox-run').click();await expect(page.locator('#seifert-xbox-prime')).toHaveAttribute('data-byte','104');await expect(page.locator('#seifert-xbox-b16')).toHaveAttribute('data-match','true');await scan(page,label+' xbox facts reproduced');
   await page.locator('#panel-9 details').nth(2).locator('summary').click();await scan(page,label+' seifert probability disclosure');
   await page.locator('#seifert-message').fill('');await page.locator('#seifert-forge').click();await expect(page.locator('#seifert-status')).toContainText('nonempty');await scan(page,label+' seifert empty refusal');
+
+  // ── The Challenge, the last tab ──────────────────────────────────────────
+  // Scanned before Python has loaded, then with every folded part opened through its summary and
+  // a finished batch, and once more after a run that stopped on an error.
+  await page.locator('#tab-challenge').click();
+  await expect(page.locator('#tab-challenge')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#panel-challenge')).toBeVisible();
+  for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9]) await expect(page.locator(`#panel-${n}`)).toBeHidden();
+  await expect(page.locator('#student-code')).toBeVisible();
+  await scan(page, label + ' Challenge: the editor and the instructions before Python has loaded');
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scan(page, label + ' Challenge: a finished batch with every disclosure open');
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scan(page, label + ' Challenge: a run that stopped on an error');
 }

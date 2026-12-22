@@ -1,9 +1,10 @@
 import { seifertProbabilityRows, XBOX_DISPLAY } from './seifert-panel.js';
 /** Appended panels only; the original tab IDs and navigation stay intact. */
 export function mountExtensionPanels(): void {
-  const tabs = document.querySelector('.tab-list')!;
-  for (const [id,title] of [[7,'Implementation Pitfalls'],[8,'Parity Oracle'],[9,'Fault the Verifier']]) tabs.insertAdjacentHTML('beforeend',`<li role="none"><button class="tab-btn" role="tab" id="tab-${id}" aria-selected="false" aria-controls="panel-${id}" data-panel="${id}" tabindex="-1"><span class="tab-status-dot tab-status-danger" aria-hidden="true"></span><span>${title}</span></button></li>`);
-  document.getElementById('main-content')!.insertAdjacentHTML('beforeend',`
+  // The Challenge is in index.html already and stays the last tab, so these three go before it.
+  const lastTab = document.getElementById('tab-challenge')!.parentElement!;
+  for (const [id,title] of [[7,'Implementation Pitfalls'],[8,'Parity Oracle'],[9,'Fault the Verifier']]) lastTab.insertAdjacentHTML('beforebegin',`<li role="none"><button class="tab-btn" role="tab" id="tab-${id}" aria-selected="false" aria-controls="panel-${id}" data-panel="${id}" tabindex="-1"><span class="tab-status-dot tab-status-danger" aria-hidden="true"></span><span>${title}</span></button></li>`);
+  document.getElementById('panel-challenge')!.insertAdjacentHTML('beforebegin',`
 <section id="panel-7" class="panel rsa-extension" role="tabpanel" aria-labelledby="tab-7" tabindex="0" hidden>
  <div class="panel-header"><h2 class="panel-title">Implementation Pitfalls</h2><p class="panel-description">RSA can be mathematically sound and still lose its private key through a deployment mistake. Flip one bit in a signing calculation, or give two employees the same modulus, and watch arithmetic expose the secret.</p></div>
  <div class="card"><h3 class="card-title">1. One faulty signature factors N</h3><p>The signer computes two halves and joins them. One wrong half leaves a result that still agrees modulo the other prime. Taking a greatest common divisor isolates that prime. The bit flip is simulated in this lab's BigInt signer; WebCrypto itself is never faulted.</p>

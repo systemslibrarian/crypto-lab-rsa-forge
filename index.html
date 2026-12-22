@@ -176,6 +176,7 @@
               <p class="cl-hero-why-text">RSA supports encryption and signatures through different schemes. Poor encoding or an exposed oracle can defeat a deployment without factoring its modulus. A sufficiently capable fault-tolerant quantum computer would also threaten RSA itself.</p>
             </aside>
           </div>
+          <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
         </div>
       </div>
     </div>
@@ -262,6 +263,9 @@
           <span class="tab-status-dot tab-status-warn" aria-hidden="true"></span>
           <span>RSA vs ECC vs PQ</span>
         </button>
+      </li>
+      <li role="none">
+        <button class="tab-btn" role="tab" id="tab-challenge" aria-selected="false" aria-controls="panel-challenge" tabindex="-1">Challenge</button>
       </li>
     </ul>
   </nav>
@@ -2008,6 +2012,11 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Challenge: src/student-challenge.ts fills this panel the first time its tab opens. -->
+    <section class="panel challenge-shell" id="panel-challenge" role="tabpanel" aria-labelledby="tab-challenge" hidden>
+      <div id="challenge"></div>
     </section>
 
   </main>

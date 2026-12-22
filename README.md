@@ -6,6 +6,8 @@ RSA Forge is a browser-based interactive demonstration of RSA encryption, signat
 
 Two appended tabs add implementation pitfalls and a one-bit decryption oracle. **Implementation Pitfalls** factors a real WebCrypto RSA-2048 key from a software-simulated CRT fault, shows how one employee's private pair breaks a shared modulus, and contrasts the public common-modulus attack with independently randomized OAEP encodings. **Parity Oracle** recovers the raw RSA preimage from only 0/1 answers, revealing bytes from right to left and checking the result by re-encryption. Verify-before-release is enabled on arrival; exposing faults is an explicit broken mode. **Fault the Verifier** faults the modulus a *verifier* holds, Seifert's attack: it takes a real RSA-512 key, faults one byte of its modulus until the faulted N̂ is prime or splits into small primes, builds a private exponent for N̂ with no factoring of the real key, and forges a signature the faulted verifier accepts and an honest one rejects — then reproduces, in the browser, the two facts Muir states about the real 2048-bit Xbox modulus (§4.3).
 
+In the last tab, **Challenge**, students write Håstad's broadcast attack themselves in Python. They recover a new secret message in every game from three unpadded copies with e = 3, and then see the same program fail when every copy has OAEP padding.
+
 ## Verification & Claim Manifest
 
 - **2026 delayed-target RSA / √eNFS:** Shea, Haller, Suhl, Heninger, Thomé. *Forging 1024-bit RSA signatures in nearly SNFS time*. IACR ePrint 2026/2131. Sections cited on the page: §1, §2, Fig. 6, §3.1, Fig. 3, Fig. 4, §4, §4.5, §5, Fig. 7, §6, §7, and §7.3. The paper is a temporary raw-RSA oracle attack (DT-RSA) and is distinct from plain RSA, ordinary factoring, and OM-RSA; it does not solve efficient one-more RSA or recover the primes/private key.
@@ -32,9 +34,53 @@ Primary references: [RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html), [NI
 
 **[systemslibrarian.github.io/crypto-lab-rsa-forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/)**
 
-Above the nine tabbed panels sits a plain-language intro card (padlock analogy + trapdoor) that frames public-key crypto before any math. Inside the panels you can generate real RSA key pairs (small or 2048/4096-bit), feel the factoring trapdoor by brute-forcing a tiny real modulus in the Textbook panel's factoring wall, encrypt and decrypt messages with textbook RSA or RSA-OAEP, watch OAEP's avalanche effect at a high level before expanding the full byte-field structure, sign and verify with RSA-PSS, run a live Håstad broadcast attack that recovers plaintext via CRT and cube root, and execute a real Bleichenbacher PKCS#1 v1.5 padding oracle attack on 128-bit RSA (including a "You Are the Oracle" step-through and a homomorphism demo). Each completed attack closes with a plain-language "what just happened" summary tied to the numbers on screen. Controls include key size selection (32-bit primes, 2048-bit, 4096-bit), plaintext input, and attack abort.
+Above the nine tabbed panels and the Challenge tab sits a plain-language intro card (padlock analogy + trapdoor) that frames public-key crypto before any math. Inside the panels you can generate real RSA key pairs (small or 2048/4096-bit), feel the factoring trapdoor by brute-forcing a tiny real modulus in the Textbook panel's factoring wall, encrypt and decrypt messages with textbook RSA or RSA-OAEP, watch OAEP's avalanche effect at a high level before expanding the full byte-field structure, sign and verify with RSA-PSS, run a live Håstad broadcast attack that recovers plaintext via CRT and cube root, and execute a real Bleichenbacher PKCS#1 v1.5 padding oracle attack on 128-bit RSA (including a "You Are the Oracle" step-through and a homomorphism demo). Each completed attack closes with a plain-language "what just happened" summary tied to the numbers on screen. Controls include key size selection (32-bit primes, 2048-bit, 4096-bit), plaintext input, and attack abort.
 
 The two new tabs add Generate → Sign → Inject → Factor, a shared-modulus employee scenario, an OAEP contrast, and a parity attack with single-step, progress, Cancel and resume. The parity demo defaults to 512-bit teaching keys and also runs the full attack on fresh 2048-bit keys.
+
+## Challenge: Write the Broadcast Attack in Python
+
+The [Challenge tab](https://systemslibrarian.github.io/crypto-lab-rsa-forge/#challenge) lets students
+write and run Python in the page. It is at intermediate level and has two exercises.
+
+| Exercise | How each of the three copies is encrypted | Expected result |
+| --- | --- | --- |
+| No padding | the message is one number m, and c = m³ mod n (127- or 128-bit moduli) | the attack recovers the message |
+| OAEP | the lab's OAEP encoding with 32 new random bytes first, then the cube (639- or 640-bit moduli) | the program from the first exercise should fail here |
+
+Every game makes a new message of 14 characters and three new RSA keys with e = 3. The program calls
+`oracle.intercept()`, at most three times per game. Each call returns the copy for the next recipient:
+the modulus n, the exponent e and the ciphertext c. The numbers are decimal text, because they are
+larger than the page can send as numbers. The program returns the message as bytes.
+
+A game is won only when the returned bytes are exactly the secret message. The page also says how many
+of the three copies the program read, and it names three common mistakes: a missing cube root, a cube
+root with a decimal number (float), and extra zero bytes.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval.
+Predicted from the sizes of the numbers, not from running the code:
+
+- The worked solution wins every game without padding. m is smaller than every modulus, so m³ is
+  smaller than n₁·n₂·n₃, and the Chinese Remainder Theorem gives m³ exactly.
+- A control that reads only two copies wins no game. m³ always has more than 328 bits, and n₁·n₂ has
+  at most 256.
+- A cube root with a decimal number wins no game. A float keeps 53 bits, and m has 110 or 111.
+- The starter returns the first ciphertext and wins no game.
+- With OAEP the same solution wins no game, because the three ciphertexts come from the cubes
+  of three different numbers. The larger moduli are not the reason: without padding, m³ would be smaller
+  than one of them, and one copy would be enough.
+
+An exception, a wrong return type, a fourth copy or a timeout stops the run as an error and is never
+counted as a win. The result is about the small keys in this lab, not about RSA in general, and it does
+not prove that OAEP is secure.
+
+Keys, encryption and OAEP come from the modules that the exhibits use: `src/textbook.ts` and
+`src/oaep-encode.ts`. The rules of the game are in `src/challenge/hastad-broadcast.ts`. Python runs in
+the browser with Pyodide, which is served from this site and loaded only on the first run.
+
+**Python kit.** The panel links to `rsa-forge-python-kit.zip`, which plays the same games on your own
+computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with
+its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -84,6 +130,24 @@ npm run dev
 `npm test` covers fresh WebCrypto fault signatures, both fault halves, fifty randomized private-pair factorizations, independent OAEP decoding, and an independently implemented interval-doubling parity recovery. Browser claim tests independently recompute public gcd/Bezout equations, compare recovered factors with the exported JWK, check both negative fixtures, and finish a real 2048-bit parity run after cancellation and resumption. Accessibility tests exercise old and new states at desktop and phone widths, plus the appended tabs at 320px.
 
 `npm run test:mutations` builds ten concrete source mutations individually, checks the exact served JavaScript, requires a named assertion failure with zero retries, and restores the source and original bundle bytes before re-running the owning test. The checked-in `mutation-evidence.json` records the source diffs and outcomes; `extension-handoff.md` records scope and verification.
+
+## Build & Verify
+
+```bash
+npm test          # Python kit (11 tests), then the lab's unit tests (74) and the Challenge game (16)
+npx tsc --noEmit
+npm run build     # needs Python 3 for the kit's zip file
+npm run test:a11y # Playwright: WCAG A/AA scan of every tab, the Challenge included
+npm run test:claims # runs the Challenge tests first, then the claims suite
+npm run test:mutations
+npm run test:challenge-mutations # 59 deliberate mistakes in the rules of the Challenge
+```
+
+`e2e/challenge.spec.ts` runs the Challenge with real Python in the browser: the starter, the solution
+and the control, broken rules, endless loops, shared links, the Challenge tab, and the panel at three
+screen sizes. `npm run test:challenge` runs only this file. The expected values in
+`python/fixtures/hastad-broadcast.json` come from OpenSSL and GNU bc, and one OAEP case comes from
+Project Wycheproof.
 
 ## Building and Deploying
 

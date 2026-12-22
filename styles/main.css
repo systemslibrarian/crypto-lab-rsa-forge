@@ -1981,6 +1981,65 @@ footer {
 
 .oracle-mode-card { min-width: 0; overflow-wrap: anywhere; }
 
+/* ── Student Challenge (the shared panel brings its own stylesheet) ── */
+/* The callout stands under the hero, inside the header. The header in the selector keeps these
+   rules ahead of the shared stylesheet. */
+.site-header .challenge-callout {
+  width: 100%;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--c-primary);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--c-primary) 8%, var(--c-bg-card));
+}
+.site-header .challenge-callout a { font-weight: 700; color: var(--c-primary); }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--c-primary);
+  --student-accent-hover: var(--c-primary);
+  --student-accent-ink: var(--c-bg);
+  --student-bg: var(--c-bg);
+  --student-bg-raised: var(--c-bg-elevated);
+  --student-surface: var(--c-bg-card);
+  --student-surface-2: var(--c-bg-elevated);
+  --student-surface-3: var(--c-border);
+  --student-border: var(--c-border);
+  --student-border-strong: color-mix(in srgb, var(--c-border-strong) 85%, var(--c-text));
+  --student-text: var(--c-text);
+  --student-text-dim: var(--c-text-muted);
+  --student-text-muted: var(--c-text-muted);
+  --student-neutral: var(--c-text-muted);
+  --student-neutral-bg: var(--c-bg-elevated);
+  --student-ok: var(--c-safe);
+  --student-ok-bg: var(--c-safe-bg);
+  --student-ok-ink: var(--c-text);
+  --student-warning: var(--c-warn);
+  --student-warning-bg: var(--c-warn-bg);
+  --student-alarm: var(--c-danger);
+  --student-alarm-bg: var(--c-danger-bg);
+  --student-alarm-ink: var(--c-text);
+  --student-mono: var(--font-mono);
+  --student-display: var(--font-sans);
+  /* The frames of the two small labels beside the title use this name. */
+  --accent: var(--c-primary);
+}
+#challenge .challenge-goal { margin-block: var(--space-2) var(--space-3); }
+/* A program must look exactly as it is typed. Without this, the font draws <= and -> as one sign. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+/* The panel looks like the cards of the other tabs. */
+#panel-challenge {
+  padding: var(--space-5);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  background: var(--c-bg-card);
+}
+/* This section stands outside the tabs, so it shows under every tab, before the later panels. In the
+   Challenge tab it would push the Challenge several screens down, so only there it is left out. */
+#main-content:has(> #panel-challenge.active) > #oracle-without-factoring { display: none; }
+/* The two sticky bars must not cover the panel's title when a link opens it. A #challenge link
+   scrolls to the tab panel, and a shared-program link scrolls to #challenge inside it. */
+.challenge-shell, #challenge { scroll-margin-top: 5rem; }
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

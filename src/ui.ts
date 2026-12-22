@@ -3,17 +3,59 @@
  * WCAG 2.1 AA: keyboard navigation, ARIA state, focus management.
  */
 
-export function initUI(): void {
-  initTabs();
+/** `mountChallenge` runs once, the first time that the Challenge tab opens. */
+export function initUI(mountChallenge: (mountPoint: HTMLElement) => void): void {
+  initTabs(mountChallenge);
 }
 
 /* ── Tabs / Panels ─────────────────────────────────────────── */
-function initTabs(): void {
+/** The Challenge link, two older names for it, and shared programs (#share=…) open the Challenge tab. */
+const CHALLENGE_HASHES = ['#challenge', '#student-adversary', '#attack-challenge'];
+
+function initTabs(mountChallenge: (mountPoint: HTMLElement) => void): void {
   const tabList = document.querySelector('.tab-list') as HTMLElement;
   const tabs    = Array.from(tabList.querySelectorAll<HTMLButtonElement>('.tab-btn'));
 
+  const challengeTab = document.getElementById('tab-challenge') as HTMLButtonElement;
+  let challengeMounted = false;
+
+  /** Mounted once and never drawn again, so a student's program survives every change of tab. */
+  const openTab = (tab: HTMLButtonElement): void => {
+    activateTab(tab, tabs);
+    if (tab !== challengeTab || challengeMounted) return;
+    challengeMounted = true;
+    mountChallenge(document.getElementById('challenge')!);
+  };
+
+  const isShared = (): boolean => location.hash.startsWith('#share=');
+
+  /** Opening the Challenge by hand puts #challenge in the address, and any other tab takes it out. */
+  const openTabByHand = (tab: HTMLButtonElement): void => {
+    const plain = `${location.pathname}${location.search}`;
+    if (tab === challengeTab) {
+      if (location.hash !== '#challenge') history.replaceState(null, '', `${plain}#challenge`);
+    } else if (isShared() || CHALLENGE_HASHES.includes(location.hash)) {
+      history.replaceState(null, '', plain);
+    }
+    openTab(tab);
+  };
+
+  /** Open the Challenge when the address asks for it. The older names become #challenge. */
+  const openChallengeFromHash = (): void => {
+    const shared = isShared();
+    if (!shared && !CHALLENGE_HASHES.includes(location.hash)) return;
+    if (!shared && location.hash !== '#challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    }
+    openTab(challengeTab);
+    // The last tab can be outside the visible part of the tab bar.
+    const bar = tabList.parentElement;
+    if (bar) bar.scrollLeft = bar.scrollWidth;
+    requestAnimationFrame(() => document.getElementById('panel-challenge')?.scrollIntoView({ block: 'start' }));
+  };
+
   tabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => activateTab(tab, tabs));
+    tab.addEventListener('click', () => openTabByHand(tab));
 
     // Arrow-key navigation (ARIA Authoring Practices Guide §3.21)
     tab.addEventListener('keydown', (e: KeyboardEvent) => {
@@ -29,11 +71,14 @@ function initTabs(): void {
       }
       if (target) {
         e.preventDefault();
-        activateTab(target, tabs);
+        openTabByHand(target);
         target.focus();
       }
     });
   });
+
+  openChallengeFromHash();
+  window.addEventListener('hashchange', openChallengeFromHash);
 }
 
 function activateTab(target: HTMLButtonElement, tabs: HTMLButtonElement[]): void {

@@ -1165,14 +1165,15 @@ test('no result region is painted before the run that fills it', async ({ page }
 
 test('each tab reveals exactly one panel', async ({ page }) => {
   await load(page);
-  const tabs = await page.locator(".tab-btn").count();
-  expect(tabs).toBe(9);
-  for (let i = 1; i <= tabs; i++) {
+  // Nine numbered exhibits and, last, the Python Challenge.
+  const tabs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 'challenge'];
+  expect(await page.locator('.tab-btn').evaluateAll((all) => all.map((tab) => tab.id))).toEqual(tabs.map((i) => `tab-${i}`));
+  for (const i of tabs) {
     await page.locator(`#tab-${i}`).click();
     await expect(page.locator(`#panel-${i}`)).toBeVisible();
     await expect(page.locator(`#tab-${i}`)).toHaveAttribute('aria-selected', 'true');
     expect(await page.locator('.panel:visible').count()).toBe(1);
-    for (let j = 1; j <= tabs; j++) {
+    for (const j of tabs) {
       if (j !== i) await expect(page.locator(`#panel-${j}`)).toBeHidden();
     }
   }
