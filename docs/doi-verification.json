@@ -45,6 +45,94 @@
       "officialSource": "https://www.rfc-editor.org/info/rfc8017",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8017",
       "note": "Crossref lists K. Moriarty as editor, separately from the three authors; the visible citation preserves that role."
+    },
+    {
+      "doi": "10.1007/bfb0053428",
+      "title": "Optimal asymmetric encryption",
+      "authors": [
+        "M. Bellare",
+        "P. Rogaway"
+      ],
+      "year": 1995,
+      "venue": "Advances in Cryptology – EUROCRYPT '94",
+      "publisher": "Springer Science+Business Media",
+      "catalogId": "CL17419",
+      "citation": "M. Bellare, P. Rogaway. Optimal asymmetric encryption. Advances in Cryptology – EUROCRYPT '94, Springer, 1995, pp. 92-111.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0053428"
+    },
+    {
+      "doi": "10.1137/0217019",
+      "title": "Solving Simultaneous Modular Equations of Low Degree",
+      "authors": [
+        "J. Håstad"
+      ],
+      "year": 1988,
+      "venue": "SIAM Journal on Computing",
+      "publisher": "Society for Industrial and Applied Mathematics",
+      "citation": "J. Håstad. Solving simultaneous modular equations of low degree. SIAM Journal on Computing 17(2), 1988, pp. 336-341.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/0217019",
+      "editionNote": "Not in the Master Catalog. The catalog holds the CRYPTO '85 version (CL22411, doi:10.1007/3-540-39799-x_29), but OpenAlex gives that DOI the year 2007 and a title with a stray leading letter, so the journal version, which the Håstad exhibit already cites and whose OpenAlex abstract states the result, is listed instead."
+    },
+    {
+      "doi": "10.1007/bfb0055716",
+      "title": "Chosen ciphertext attacks against protocols based on the RSA encryption standard PKCS #1",
+      "authors": [
+        "D. Bleichenbacher"
+      ],
+      "year": 1998,
+      "venue": "Advances in Cryptology – CRYPTO '98",
+      "publisher": "Springer Science+Business Media",
+      "catalogId": "CL13813",
+      "citation": "D. Bleichenbacher. Chosen ciphertext attacks against protocols based on the RSA encryption standard PKCS #1. Advances in Cryptology – CRYPTO '98, Springer, 1998, pp. 1-12.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0055716"
+    },
+    {
+      "doi": "10.1007/s001459900055",
+      "title": "Chinese Remaindering Based Cryptosystems in the Presence of Faults",
+      "authors": [
+        "M. Joye",
+        "A. K. Lenstra",
+        "J.-J. Quisquater"
+      ],
+      "year": 1999,
+      "venue": "Journal of Cryptology",
+      "publisher": "Springer Science+Business Media",
+      "catalogId": "CL17555",
+      "citation": "M. Joye, A. K. Lenstra, J.-J. Quisquater. Chinese remaindering based cryptosystems in the presence of faults. Journal of Cryptology 12(4), 1999, pp. 241-245.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s001459900055"
+    },
+    {
+      "doi": "10.1080/0161-118491859060",
+      "title": "A further weakness in the common modulus protocol for the RSA cryptoalgorithm",
+      "authors": [
+        "J. M. DeLaurentis"
+      ],
+      "year": 1984,
+      "venue": "Cryptologia",
+      "publisher": "Taylor & Francis",
+      "catalogId": "CL25302",
+      "citation": "J. M. DeLaurentis. A further weakness in the common modulus protocol for the RSA cryptoalgorithm. Cryptologia 8(3), 1984, pp. 253-259.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-118491859060"
+    },
+    {
+      "doi": "10.1007/11935308_30",
+      "title": "Seifert's RSA Fault Attack: Simplified Analysis and Generalizations",
+      "authors": [
+        "J. A. Muir"
+      ],
+      "year": 2006,
+      "venue": "Information and Communications Security (ICICS 2006)",
+      "publisher": "Springer Science+Business Media",
+      "catalogId": "CL417",
+      "citation": "J. A. Muir. Seifert's RSA fault attack: simplified analysis and generalizations. Information and Communications Security (ICICS 2006), Springer, 2006, pp. 420-434.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11935308_30",
+      "editionNote": "The catalog row gives the year 2005; OpenAlex gives 2006 for this DOI, the ICICS 2006 proceedings version, and the citation uses 2006."
     }
   ]
 }

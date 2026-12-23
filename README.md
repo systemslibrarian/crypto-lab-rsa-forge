@@ -117,16 +117,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM (FIPS 203), the post-quantum key encapsulation built to replace RSA key transport.
-- [crypto-lab-dilithium-seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) — ML-DSA (FIPS 204), the post-quantum replacement for RSA/ECDSA signatures.
-- [crypto-lab-iron-letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) — hybrid public-key encryption (ECIES, RSA-OAEP, AES-256-GCM) for real message sealing.
-- [crypto-lab-ecdsa-forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) — elliptic-curve signatures and the nonce-reuse attacks that break them.
-- [crypto-lab-shor](https://systemslibrarian.github.io/crypto-lab-shor/) — Shor's algorithm, the quantum period-finding attack that factors RSA moduli.
-- [crypto-lab-factor-forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/) — why breaking RSA is not the same as factoring N, and why a secure trapdoor does not mean a broken modulus is “solved.”
-- [crypto-lab-privacy-pass](https://systemslibrarian.github.io/crypto-lab-privacy-pass/) — RSA blind signatures, Privacy Pass, and the one-more / delayed-target assumptions covered in the 2026 √eNFS attack.
-
 ## Extension verification
 
 `npm test` covers fresh WebCrypto fault signatures, both fault halves, fifty randomized private-pair factorizations, independent OAEP decoding, and an independently implemented interval-doubling parity recovery. Browser claim tests independently recompute public gcd/Bezout equations, compare recovered factors with the exported JWK, check both negative fixtures, and finish a real 2048-bit parity run after cancellation and resumption. Accessibility tests exercise old and new states at desktop and phone widths, plus the appended tabs at 320px.
@@ -160,19 +150,40 @@ npm run deploy     # request the existing gated Pages workflow on main (authenti
 
 After `npm run dev`, open http://localhost:5173/crypto-lab-rsa-forge/ in your browser.
 
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original RSA construction.** R. L. Rivest, A. Shamir, L. Adleman. A method for obtaining digital signatures and public-key cryptosystems. Communications of the ACM, 1978, pp. 120-126. [doi:10.1145/359340.359342](https://doi.org/10.1145/359340.359342). The original 1978 journal article.
+- **RSA encoding and implementation specification.** K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. [doi:10.17487/RFC8017](https://doi.org/10.17487/RFC8017). The PKCS #1 specification for RSA encryption and signatures.
+- **Original OAEP paper.** M. Bellare, P. Rogaway. Optimal asymmetric encryption. Advances in Cryptology – EUROCRYPT '94, Springer, 1995, pp. 92-111. [doi:10.1007/bfb0053428](https://doi.org/10.1007/bfb0053428). Introduces OAEP, the randomized padding of the OAEP exhibit and of the Challenge's second exercise, where the broadcast attack that wins without padding stops working.
+- **Håstad's broadcast attack.** J. Håstad. Solving simultaneous modular equations of low degree. SIAM Journal on Computing 17(2), 1988, pp. 336-341. [doi:10.1137/0217019](https://doi.org/10.1137/0217019). Shows that RSA with a small public exponent is unsafe when related messages go to many recipients, by recovering the message from enough ciphertexts in polynomial time; the Håstad exhibit and the Challenge run the simplest case, one message cubed under three moduli.
+- **Bleichenbacher's padding-oracle attack.** D. Bleichenbacher. Chosen ciphertext attacks against protocols based on the RSA encryption standard PKCS #1. Advances in Cryptology – CRYPTO '98, Springer, 1998, pp. 1-12. [doi:10.1007/bfb0055716](https://doi.org/10.1007/bfb0055716). Recovers a PKCS #1 v1.5 plaintext from a server that only reveals whether a chosen ciphertext has valid padding, the attack the Bleichenbacher exhibit runs on a 128-bit key.
+- **CRT fault attack with one faulty signature.** M. Joye, A. K. Lenstra, J.-J. Quisquater. Chinese remaindering based cryptosystems in the presence of faults. Journal of Cryptology 12(4), 1999, pp. 241-245. [doi:10.1007/s001459900055](https://doi.org/10.1007/s001459900055). Shows that one faulty CRT signature, with the value that was signed, reveals a prime factor of the modulus through a gcd, the attack the Implementation Pitfalls tab runs against a signer that releases unchecked signatures.
+- **Shared-modulus insider attack.** J. M. DeLaurentis. A further weakness in the common modulus protocol for the RSA cryptoalgorithm. Cryptologia 8(3), 1984, pp. 253-259. [doi:10.1080/0161-118491859060](https://doi.org/10.1080/0161-118491859060). Shows that one user's key pair for a shared modulus is enough to break the other users' keys on it, the insider scenario of the Implementation Pitfalls tab.
+- **Seifert's fault attack on RSA verification.** J. A. Muir. Seifert's RSA fault attack: simplified analysis and generalizations. Information and Communications Security (ICICS 2006), Springer, 2006, pp. 420-434. [doi:10.1007/11935308_30](https://doi.org/10.1007/11935308_30). Analyzes how a fault in the modulus that a verifier holds lets an attacker forge signatures that device accepts, and works through the Xbox modulus; the Fault the Verifier tab follows its sections 2 to 4.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/)
+- [Privacy Pass](https://systemslibrarian.github.io/crypto-lab-privacy-pass/)
+- [Shor](https://systemslibrarian.github.io/crypto-lab-shor/)
+- [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+- [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
-## Further reading
-
-<!-- BEGIN GENERATED FURTHER READING -->
-
-- **Original RSA construction.** R. L. Rivest, A. Shamir, L. Adleman. A method for obtaining digital signatures and public-key cryptosystems. Communications of the ACM, 1978, pp. 120-126. [doi:10.1145/359340.359342](https://doi.org/10.1145/359340.359342). The original 1978 journal article.
-- **RSA encoding and implementation specification.** K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. [doi:10.17487/RFC8017](https://doi.org/10.17487/RFC8017). The PKCS #1 specification for RSA encryption and signatures.
-
-<!-- END GENERATED FURTHER READING -->
-
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

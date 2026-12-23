@@ -14,5 +14,52 @@
     "catalogId": "CL18904",
     "checkedUtc": "2026-12-21",
     "note": "The PKCS #1 specification for RSA encryption and signatures."
+  },
+  {
+    "label": "Original OAEP paper",
+    "citation": "M. Bellare, P. Rogaway. Optimal asymmetric encryption. Advances in Cryptology – EUROCRYPT '94, Springer, 1995, pp. 92-111.",
+    "doi": "10.1007/bfb0053428",
+    "catalogId": "CL17419",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces OAEP, the randomized padding of the OAEP exhibit and of the Challenge's second exercise, where the broadcast attack that wins without padding stops working."
+  },
+  {
+    "label": "Håstad's broadcast attack",
+    "citation": "J. Håstad. Solving simultaneous modular equations of low degree. SIAM Journal on Computing 17(2), 1988, pp. 336-341.",
+    "doi": "10.1137/0217019",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that RSA with a small public exponent is unsafe when related messages go to many recipients, by recovering the message from enough ciphertexts in polynomial time; the Håstad exhibit and the Challenge run the simplest case, one message cubed under three moduli."
+  },
+  {
+    "label": "Bleichenbacher's padding-oracle attack",
+    "citation": "D. Bleichenbacher. Chosen ciphertext attacks against protocols based on the RSA encryption standard PKCS #1. Advances in Cryptology – CRYPTO '98, Springer, 1998, pp. 1-12.",
+    "doi": "10.1007/bfb0055716",
+    "catalogId": "CL13813",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers a PKCS #1 v1.5 plaintext from a server that only reveals whether a chosen ciphertext has valid padding, the attack the Bleichenbacher exhibit runs on a 128-bit key."
+  },
+  {
+    "label": "CRT fault attack with one faulty signature",
+    "citation": "M. Joye, A. K. Lenstra, J.-J. Quisquater. Chinese remaindering based cryptosystems in the presence of faults. Journal of Cryptology 12(4), 1999, pp. 241-245.",
+    "doi": "10.1007/s001459900055",
+    "catalogId": "CL17555",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that one faulty CRT signature, with the value that was signed, reveals a prime factor of the modulus through a gcd, the attack the Implementation Pitfalls tab runs against a signer that releases unchecked signatures."
+  },
+  {
+    "label": "Shared-modulus insider attack",
+    "citation": "J. M. DeLaurentis. A further weakness in the common modulus protocol for the RSA cryptoalgorithm. Cryptologia 8(3), 1984, pp. 253-259.",
+    "doi": "10.1080/0161-118491859060",
+    "catalogId": "CL25302",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that one user's key pair for a shared modulus is enough to break the other users' keys on it, the insider scenario of the Implementation Pitfalls tab."
+  },
+  {
+    "label": "Seifert's fault attack on RSA verification",
+    "citation": "J. A. Muir. Seifert's RSA fault attack: simplified analysis and generalizations. Information and Communications Security (ICICS 2006), Springer, 2006, pp. 420-434.",
+    "doi": "10.1007/11935308_30",
+    "catalogId": "CL417",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyzes how a fault in the modulus that a verifier holds lets an attacker forge signatures that device accepts, and works through the Xbox modulus; the Fault the Verifier tab follows its sections 2 to 4."
   }
 ]

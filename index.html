@@ -2077,14 +2077,36 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction papers and implementation specifications for the components used in this lab.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>Original RSA construction.</strong> R. L. Rivest, A. Shamir, L. Adleman. A method for obtaining digital signatures and public-key cryptosystems. Communications of the ACM, 1978, pp. 120-126. <a href="https://doi.org/10.1145/359340.359342" target="_blank" rel="noopener noreferrer">doi:10.1145/359340.359342</a>. The original 1978 journal article.</li>
       <li><strong>RSA encoding and implementation specification.</strong> K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC8017" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8017</a>. The PKCS #1 specification for RSA encryption and signatures.</li>
+      <li><strong>Original OAEP paper.</strong> M. Bellare, P. Rogaway. Optimal asymmetric encryption. Advances in Cryptology – EUROCRYPT &#39;94, Springer, 1995, pp. 92-111. <a href="https://doi.org/10.1007/bfb0053428" target="_blank" rel="noopener noreferrer">doi:10.1007/bfb0053428</a>. Introduces OAEP, the randomized padding of the OAEP exhibit and of the Challenge&#39;s second exercise, where the broadcast attack that wins without padding stops working.</li>
+      <li><strong>Håstad&#39;s broadcast attack.</strong> J. Håstad. Solving simultaneous modular equations of low degree. SIAM Journal on Computing 17(2), 1988, pp. 336-341. <a href="https://doi.org/10.1137/0217019" target="_blank" rel="noopener noreferrer">doi:10.1137/0217019</a>. Shows that RSA with a small public exponent is unsafe when related messages go to many recipients, by recovering the message from enough ciphertexts in polynomial time; the Håstad exhibit and the Challenge run the simplest case, one message cubed under three moduli.</li>
+      <li><strong>Bleichenbacher&#39;s padding-oracle attack.</strong> D. Bleichenbacher. Chosen ciphertext attacks against protocols based on the RSA encryption standard PKCS #1. Advances in Cryptology – CRYPTO &#39;98, Springer, 1998, pp. 1-12. <a href="https://doi.org/10.1007/bfb0055716" target="_blank" rel="noopener noreferrer">doi:10.1007/bfb0055716</a>. Recovers a PKCS #1 v1.5 plaintext from a server that only reveals whether a chosen ciphertext has valid padding, the attack the Bleichenbacher exhibit runs on a 128-bit key.</li>
+      <li><strong>CRT fault attack with one faulty signature.</strong> M. Joye, A. K. Lenstra, J.-J. Quisquater. Chinese remaindering based cryptosystems in the presence of faults. Journal of Cryptology 12(4), 1999, pp. 241-245. <a href="https://doi.org/10.1007/s001459900055" target="_blank" rel="noopener noreferrer">doi:10.1007/s001459900055</a>. Shows that one faulty CRT signature, with the value that was signed, reveals a prime factor of the modulus through a gcd, the attack the Implementation Pitfalls tab runs against a signer that releases unchecked signatures.</li>
+      <li><strong>Shared-modulus insider attack.</strong> J. M. DeLaurentis. A further weakness in the common modulus protocol for the RSA cryptoalgorithm. Cryptologia 8(3), 1984, pp. 253-259. <a href="https://doi.org/10.1080/0161-118491859060" target="_blank" rel="noopener noreferrer">doi:10.1080/0161-118491859060</a>. Shows that one user&#39;s key pair for a shared modulus is enough to break the other users&#39; keys on it, the insider scenario of the Implementation Pitfalls tab.</li>
+      <li><strong>Seifert&#39;s fault attack on RSA verification.</strong> J. A. Muir. Seifert&#39;s RSA fault attack: simplified analysis and generalizations. Information and Communications Security (ICICS 2006), Springer, 2006, pp. 420-434. <a href="https://doi.org/10.1007/11935308_30" target="_blank" rel="noopener noreferrer">doi:10.1007/11935308_30</a>. Analyzes how a fault in the modulus that a verifier holds lets an attacker forge signatures that device accepts, and works through the Xbox modulus; the Fault the Verifier tab follows its sections 2 to 4.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+  <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-factor-forge/">Factor Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-privacy-pass/">Privacy Pass</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shor/">Shor</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-iron-letter/">Iron Letter</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">Kyber Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/">Dilithium Seal</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer role="contentinfo">
     <div class="footer-inner">
