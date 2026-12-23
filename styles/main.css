@@ -200,61 +200,20 @@ img, svg { display: block; max-width: 100%; }
 .site-header {
   background: var(--c-header-bg);
   border-bottom: 1px solid var(--c-border);
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-5) 0;
 }
 
-.header-inner {
+/* ── The page column ─────────────────────────────────────────── */
+/* The hero, the on-ramp, the exhibit strip, the exhibits, Further reading, Related demos and the footer all share
+   one column: at most 1200px wide, with the side padding that <main> used to carry. */
+:root { --col-pad: var(--space-4); }
+@media (min-width: 768px) { :root { --col-pad: var(--space-6); } }
+@media (min-width: 1024px) { :root { --col-pad: var(--space-8); } }
+.header-inner,
+.page-column {
   max-width: 1200px;
   margin: 0 auto;
-}
-
-.header-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.header-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-3);
-}
-
-/* Category chip */
-.category-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 12px;
-  background: var(--c-accent);
-  color: #fff;
-  border-radius: var(--radius-full);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-[data-theme="dark"] .category-chip { color: #060c19; }
-
-/* Primitive chips */
-.primitive-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.primitive-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 10px;
-  background: var(--c-bg-card);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-full);
-  font-size: var(--text-xs);
-  font-family: var(--font-mono);
-  color: var(--c-text-muted);
+  padding-inline: var(--col-pad);
 }
 
 .cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
@@ -296,80 +255,74 @@ img, svg { display: block; max-width: 100%; }
   border-color: var(--c-primary);
 }
 
-/* ── Navigation ─────────────────────────────────────────────── */
-.panel-nav {
-  background: var(--c-nav-bg);
-  border-bottom: 1px solid var(--c-border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.panel-nav::-webkit-scrollbar { height: 3px; }
-.panel-nav::-webkit-scrollbar-thumb {
-  background: var(--c-border);
-  border-radius: var(--radius-full);
-}
-
-.tab-list {
-  display: flex;
+/* ── Exhibit strip (the tabs) ─────────────────────────────────── */
+/* --strip-line is the cell boundary: the control-border colour lightened as the Challenge's frames are, so it reaches
+   3:1 against the page (4.9:1), a cell (4.3:1) and a hovered cell (3.7:1). Each cell draws its own top and left line
+   as a real border, which the lab's non-text contrast gate measures; the list draws the right and bottom edge, so
+   every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: color-mix(in srgb, var(--c-border-strong) 85%, var(--c-text)); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
   list-style: none;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--space-2);
-  min-width: max-content;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-
-.tab-btn {
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li,
+.exhibit-strip[role="tablist"] > li { display: flex; }
+.exhibit-strip-item {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-3);
-  background: none;
-  border: none;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
   border-bottom: 3px solid transparent;
-  color: var(--c-text-muted);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  min-height: 44px;
-  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
-}
-.tab-btn:hover {
+  border-radius: 0;
+  background: var(--c-bg-card);
   color: var(--c-text);
-  background: var(--c-tab-hover);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-.tab-btn[aria-selected="true"] {
-  color: var(--c-primary);
-  border-bottom-color: var(--c-primary);
-  background: var(--c-tab-active);
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--c-text-muted); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--c-primary) 8%, var(--c-bg-card)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--c-primary); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--c-primary); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--c-primary); }
+/* This lab has ten cells. Below 1200px a row of ten is narrower than "Bleichenbacher" or "Implementation", so between
+   the phone grid and the desktop row the strip takes two rows of five. */
+@media (min-width: 761px) and (max-width: 1199px) {
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
-
-.tab-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.tab-status-safe   { background: var(--c-safe); }
-.tab-status-warn   { background: var(--c-warn); }
-.tab-status-danger { background: var(--c-danger); }
 
 /* ── Main / panels ──────────────────────────────────────────── */
 main {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--space-6) var(--space-4);
+  padding: var(--space-4) 0 0;
   min-height: calc(100vh - 220px);
-}
-
-@media (min-width: 768px) {
-  main { padding: var(--space-8) var(--space-6); }
-}
-@media (min-width: 1024px) {
-  main { padding: var(--space-10) var(--space-8); }
 }
 
 .panel { display: none; }
@@ -1097,9 +1050,9 @@ main {
 /* ── Why This Matters ───────────────────────────────────────── */
 .why-matters {
   background: var(--c-bg-elevated);
-  border-top: 1px solid var(--c-border);
-  border-bottom: 1px solid var(--c-border);
-  padding: var(--space-10) var(--space-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-10) var(--space-5);
   margin-top: var(--space-10);
 }
 .why-matters-inner {
@@ -1119,23 +1072,7 @@ main {
   font-size: var(--text-base);
 }
 
-/* ── Cross-links ────────────────────────────────────────────── */
-.cross-links {
-  max-width: 1200px;
-  margin: var(--space-10) auto var(--space-6);
-  padding: 0 var(--space-4);
-}
-@media (min-width: 768px) {
-  .cross-links { padding: 0 var(--space-6); }
-}
-
-.cross-links-title {
-  font-size: var(--text-xl);
-  font-weight: 700;
-  margin-bottom: var(--space-5);
-  color: var(--c-text);
-}
-
+/* ── Link cards (the paper brief in <main>) ─────────────────── */
 .cross-link-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1177,59 +1114,6 @@ main {
   font-size: var(--text-sm);
   color: var(--c-text-muted);
   line-height: 1.5;
-}
-
-/* ── GitHub badge ───────────────────────────────────────────── */
-.github-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-full);
-  text-decoration: none;
-  color: var(--c-text-muted);
-  font-size: var(--text-sm);
-  transition: border-color var(--transition-fast), color var(--transition-fast);
-  background: var(--c-bg-card);
-  min-height: 44px;
-}
-.github-badge:hover {
-  border-color: var(--c-primary);
-  color: var(--c-primary);
-}
-
-/* ── Footer ─────────────────────────────────────────────────── */
-footer {
-  background: var(--c-header-bg);
-  border-top: 1px solid var(--c-border);
-  padding: var(--space-8) var(--space-4);
-  text-align: center;
-}
-.footer-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-}
-.footer-verse {
-  font-size: var(--text-sm);
-  color: var(--c-text-muted);
-  font-style: italic;
-  max-width: 520px;
-}
-.footer-links {
-  font-size: var(--text-sm);
-  color: var(--c-text-muted);
-  max-width: 640px;
-}
-/* Inline text links: themed color with sufficient contrast + persistent
-   underline (WCAG link-in-text-block — color alone must not be the only cue). */
-.footer-links a {
-  color: var(--c-primary);
-  text-decoration: underline;
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -1668,9 +1552,7 @@ footer {
 
 /* ── Plain-language on-ramp (before the tabs) ─────────────────── */
 .intro-onramp {
-  max-width: 1120px;
-  margin: var(--space-6) auto 0;
-  padding: 0 var(--space-4);
+  margin: var(--space-6) 0 0;
 }
 .intro-onramp-inner {
   display: flex;
@@ -2038,23 +1920,48 @@ footer {
 /* This section stands outside the tabs, so it shows under every tab, before the later panels. In the
    Challenge tab it would push the Challenge several screens down, so only there it is left out. */
 #main-content:has(> #panel-challenge.active) > #oracle-without-factoring { display: none; }
-/* The two sticky bars must not cover the panel's title when a link opens it. A #challenge link
-   scrolls to the tab panel, and a shared-program link scrolls to #challenge inside it. */
-.challenge-shell, #challenge { scroll-margin-top: 5rem; }
+/* A tab, a #challenge link and a shared-program link show their panel from its top, just under the sticky top bar.
+   A #challenge link scrolls to the tab panel, and a shared-program link scrolls to #challenge inside it. At 560px
+   and below the top bar does not stick, so there the panel goes to the top of the screen. */
+.panel, #challenge { scroll-margin-top: 5rem; }
+@media (max-width: 560px) { .panel, #challenge { scroll-margin-top: .75rem; } }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ── The end of the page: Further reading, Related demos, the verse ── */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading * { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--c-border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--c-bg-card);
-  color: var(--c-text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--c-text-muted); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--c-text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  color: var(--c-primary);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--c-primary); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--c-border); color: var(--c-text-muted); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+/* The source link and the two site links that stood in the old footer and the old cross-links grid. */
+.scripture-footer .footer-links { margin: .35rem 0 .75rem; font-size: var(--text-sm); }
+/* Inline text links: themed colour and a persistent underline (WCAG link-in-text-block). */
+.footer-links a { color: var(--c-primary); text-decoration: underline; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

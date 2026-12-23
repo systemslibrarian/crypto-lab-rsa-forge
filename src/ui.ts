@@ -48,14 +48,15 @@ function initTabs(mountChallenge: (mountPoint: HTMLElement) => void): void {
       history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
     }
     openTab(challengeTab);
-    // The last tab can be outside the visible part of the tab bar.
-    const bar = tabList.parentElement;
-    if (bar) bar.scrollLeft = bar.scrollWidth;
     requestAnimationFrame(() => document.getElementById('panel-challenge')?.scrollIntoView({ block: 'start' }));
   };
 
   tabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => openTabByHand(tab));
+    tab.addEventListener('click', () => {
+      openTabByHand(tab);
+      // The strip stays at the top of the page, so a click shows the panel from its top, just under the top bar.
+      document.getElementById(tab.getAttribute('aria-controls') ?? '')?.scrollIntoView({ block: 'start' });
+    });
 
     // Arrow-key navigation (ARIA Authoring Practices Guide §3.21)
     tab.addEventListener('keydown', (e: KeyboardEvent) => {

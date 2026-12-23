@@ -105,13 +105,21 @@ test.describe('Python Challenge, this lab', () => {
 
 test.describe('Python Challenge, the tab', () => {
   const challengeTab = (page: Page) => page.getByRole('tab', { name: 'Challenge', exact: true });
-  /** Distance in pixels from the lower of the two sticky bars to the top of the panel. */
+  /** Distance in pixels from the sticky top bar to the top of the panel. The exhibit strip does not stick, and at
+   *  560 pixels and below neither does the top bar, so there the distance is from the top of the screen. */
   const belowBars = (page: Page): Promise<number> => page.evaluate(() =>
     document.querySelector('#challenge')!.getBoundingClientRect().top
-      - Math.max(...['.cl-topbar', '.panel-nav'].map((bar) => document.querySelector(bar)!.getBoundingClientRect().bottom)));
+      - Math.max(0, document.querySelector('.cl-topbar')!.getBoundingClientRect().bottom));
+  /** The strip never scrolls sideways, so the selected Challenge tab is always inside it. */
+  const tabInStrip = (page: Page): Promise<boolean> => page.evaluate(() => {
+    const strip = document.querySelector('.exhibit-strip')!;
+    const box = strip.getBoundingClientRect();
+    const tab = document.querySelector('#tab-challenge')!.getBoundingClientRect();
+    return strip.scrollWidth <= strip.clientWidth && tab.left >= box.left && tab.right <= box.right;
+  });
 
   for (const width of [1280, 380]) {
-    test(`a Challenge link and a shared-program link show the panel’s title below the sticky bars at ${width} pixels`, async ({ page, context }) => {
+    test(`a Challenge link and a shared-program link show the panel’s title below the sticky top bar at ${width} pixels`, async ({ page, context }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto('./#challenge');
       await expect(page.locator('#student-code')).toBeVisible();
@@ -124,7 +132,7 @@ test.describe('Python Challenge, the tab', () => {
       await shared.goto(await page.locator('#student-share-link').inputValue());
       await expect(shared.locator('#student-share-status')).toContainText('Loaded a shared program');
       await expect(challengeTab(shared)).toHaveAttribute('aria-selected', 'true');
-      await expect(challengeTab(shared)).toBeInViewport();
+      expect(await tabInStrip(shared)).toBe(true);
       await expect.poll(() => belowBars(shared)).toBeLessThan(80);
       expect(await belowBars(shared)).toBeGreaterThanOrEqual(0);
       // Another tab takes the shared program out of the address, so a reload does not open it again.
@@ -136,7 +144,9 @@ test.describe('Python Challenge, the tab', () => {
   test('Challenge is the last tab, a change of tab keeps the program, and the address follows the tab', async ({ page }) => {
     await page.goto('.');
     await expect(page.getByRole('tab')).toHaveCount(10);
-    await expect(page.getByRole('tab').last()).toHaveText('Challenge');
+    // The strip numbers every cell; the number is hidden from screen readers, so the tab's name is its title alone.
+    await expect(page.getByRole('tab').last()).toHaveAccessibleName('Challenge');
+    await expect(page.getByRole('tab').last().locator('.exhibit-strip-num')).toHaveText('10');
     await expect(page.locator('#challenge')).toBeEmpty();
     await challengeTab(page).click();
     await expect(page).toHaveURL(/#challenge$/);

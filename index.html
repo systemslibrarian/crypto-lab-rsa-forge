@@ -150,37 +150,26 @@
   <div id="aria-live" aria-live="polite" aria-atomic="true" class="sr-only"></div>
   <div id="aria-live-assertive" aria-live="assertive" aria-atomic="true" class="sr-only"></div>
 
-  <!-- ===== HEADER ===== -->
+  <!-- ===== HEADER: hero and the Challenge callout ===== -->
   <header class="site-header" role="banner" style="position: relative;">
     <div class="header-inner">
-      <div class="header-top">
-        <div>
-          <div class="header-meta">
-            <span class="category-chip">Asymmetric Encryption</span>
-            <nav class="primitive-chips" aria-label="Cryptographic primitives used in this demo">
-              <span class="primitive-chip">RSA-2048</span>
-              <span class="primitive-chip">RSA-4096</span>
-              <span class="primitive-chip">OAEP</span>
-              <span class="primitive-chip">PSS</span>
-              <span class="primitive-chip">PKCS#1 v1.5</span>
-            </nav>
-          </div>
-          <div class="cl-hero">
-            <div class="cl-hero-main">
-              <h1 class="cl-hero-title">RSA Forge</h1>
-              <p class="cl-hero-sub">RSA-2048/4096 · OAEP · PSS · PKCS#1 v1.5</p>
-              <p class="cl-hero-desc">Generate real RSA keys in your browser and watch encryption, OAEP/PSS padding, and signatures run — then launch a live Håstad broadcast attack against small-exponent textbook RSA and a Bleichenbacher padding-oracle attack against PKCS#1 v1.5 encryption.</p>
-            </div>
-            <aside class="cl-hero-why" aria-label="Why it matters">
-              <span class="cl-hero-why-label">WHY IT MATTERS</span>
-              <p class="cl-hero-why-text">RSA supports encryption and signatures through different schemes. Poor encoding or an exposed oracle can defeat a deployment without factoring its modulus. A sufficiently capable fault-tolerant quantum computer would also threaten RSA itself.</p>
-            </aside>
-          </div>
-          <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+      <div class="cl-hero">
+        <div class="cl-hero-main">
+          <h1 class="cl-hero-title">RSA Forge</h1>
+          <p class="cl-hero-sub">RSA-2048/4096 · OAEP · PSS · PKCS#1 v1.5</p>
+          <p class="cl-hero-desc">Generate real RSA keys in your browser and watch encryption, OAEP/PSS padding, and signatures run — then launch a live Håstad broadcast attack against small-exponent textbook RSA and a Bleichenbacher padding-oracle attack against PKCS#1 v1.5 encryption.</p>
         </div>
+        <aside class="cl-hero-why" aria-label="Why it matters">
+          <span class="cl-hero-why-label">WHY IT MATTERS</span>
+          <p class="cl-hero-why-text">RSA supports encryption and signatures through different schemes. Poor encoding or an exposed oracle can defeat a deployment without factoring its modulus. A sufficiently capable fault-tolerant quantum computer would also threaten RSA itself.</p>
+        </aside>
       </div>
+      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
     </div>
   </header>
+
+  <!-- One column from the on-ramp to the verse: the strip, the exhibits, Further reading, Related demos, footer. -->
+  <div class="page-column">
 
   <!-- ===== PLAIN-LANGUAGE ON-RAMP (before any panel) ===== -->
   <section class="intro-onramp" aria-labelledby="intro-onramp-title">
@@ -225,47 +214,43 @@
     </div>
   </section>
 
-  <!-- ===== PANEL NAVIGATION ===== -->
+  <!-- ===== EXHIBIT STRIP (tabs; extension-panels.ts adds 07-09 before the Challenge) ===== -->
   <nav class="panel-nav" aria-label="Demo panels">
-    <ul class="tab-list" role="tablist" aria-label="RSA demonstration panels">
+    <ul class="tab-list exhibit-strip" role="tablist" aria-label="RSA demonstration panels">
       <li role="none">
-        <button class="tab-btn" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-panel="1">
-          <span class="tab-status-dot tab-status-danger" aria-hidden="true"></span>
-          <span>Textbook RSA</span>
+        <button class="tab-btn exhibit-strip-item" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-panel="1">
+          <span class="exhibit-strip-num" aria-hidden="true">01</span> Textbook RSA
         </button>
       </li>
       <li role="none">
-        <button class="tab-btn" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-panel="2" tabindex="-1">
-          <span class="tab-status-dot tab-status-safe" aria-hidden="true"></span>
-          <span>RSA-OAEP</span>
+        <button class="tab-btn exhibit-strip-item" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-panel="2" tabindex="-1">
+          <span class="exhibit-strip-num" aria-hidden="true">02</span> RSA-OAEP
         </button>
       </li>
       <li role="none">
-        <button class="tab-btn" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-panel="3" tabindex="-1">
-          <span class="tab-status-dot tab-status-safe" aria-hidden="true"></span>
-          <span>RSA-PSS</span>
+        <button class="tab-btn exhibit-strip-item" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-panel="3" tabindex="-1">
+          <span class="exhibit-strip-num" aria-hidden="true">03</span> RSA-PSS
         </button>
       </li>
       <li role="none">
-        <button class="tab-btn" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-panel="4" tabindex="-1">
-          <span class="tab-status-dot tab-status-warn" aria-hidden="true"></span>
-          <span>Small Exponent Attack</span>
+        <button class="tab-btn exhibit-strip-item" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-panel="4" tabindex="-1">
+          <span class="exhibit-strip-num" aria-hidden="true">04</span> Small Exponent Attack
         </button>
       </li>
       <li role="none">
-        <button class="tab-btn" role="tab" id="tab-5" aria-selected="false" aria-controls="panel-5" data-panel="5" tabindex="-1">
-          <span class="tab-status-dot tab-status-danger" aria-hidden="true"></span>
-          <span>Bleichenbacher Oracle</span>
+        <button class="tab-btn exhibit-strip-item" role="tab" id="tab-5" aria-selected="false" aria-controls="panel-5" data-panel="5" tabindex="-1">
+          <span class="exhibit-strip-num" aria-hidden="true">05</span> Bleichenbacher Oracle
         </button>
       </li>
       <li role="none">
-        <button class="tab-btn" role="tab" id="tab-6" aria-selected="false" aria-controls="panel-6" data-panel="6" tabindex="-1">
-          <span class="tab-status-dot tab-status-warn" aria-hidden="true"></span>
-          <span>RSA vs ECC vs PQ</span>
+        <button class="tab-btn exhibit-strip-item" role="tab" id="tab-6" aria-selected="false" aria-controls="panel-6" data-panel="6" tabindex="-1">
+          <span class="exhibit-strip-num" aria-hidden="true">06</span> RSA vs ECC vs PQ
         </button>
       </li>
       <li role="none">
-        <button class="tab-btn" role="tab" id="tab-challenge" aria-selected="false" aria-controls="panel-challenge" tabindex="-1">Challenge</button>
+        <button class="tab-btn exhibit-strip-item" role="tab" id="tab-challenge" aria-selected="false" aria-controls="panel-challenge" tabindex="-1">
+          <span class="exhibit-strip-num" aria-hidden="true">10</span> Challenge
+        </button>
       </li>
     </ul>
   </nav>
@@ -2019,60 +2004,26 @@
       <div id="challenge"></div>
     </section>
 
+    <!-- ===== WHY THIS MATTERS ===== -->
+    <aside class="why-matters" aria-labelledby="why-matters-title">
+      <div class="why-matters-inner">
+        <h2 class="why-matters-title" id="why-matters-title">Why This Matters</h2>
+        <p class="why-matters-text">
+          RSA remains one of the most widely deployed cryptographic algorithms on the planet in 2026 — found in TLS 
+          certificates, SSH keys, JWT signing, code signing, S/MIME email, and more. Yet real-world RSA deployments 
+          still fail in predictable ways: <em>incorrect padding choices, small public exponents without proper padding, 
+          legacy PKCS#1 v1.5 encryption left in place</em>. The Bleichenbacher attack — published 1998 — was still 
+          found in production TLS stacks in 2017. Understanding exactly how and why these attacks work is not academic; 
+          it is the difference between shipping secure systems and shipping exploitable ones.
+        </p>
+        <p class="why-matters-text" style="margin-top: 1rem;">
+          The quantum migration has begun. Every system that uses RSA today needs a migration plan. 
+          ML-KEM (Kyber) and ML-DSA (Dilithium) are the replacements — explore them in the related demos below.
+        </p>
+      </div>
+    </aside>
   </main>
 
-  <!-- ===== WHY THIS MATTERS ===== -->
-  <aside class="why-matters" aria-labelledby="why-matters-title">
-    <div class="why-matters-inner">
-      <h2 class="why-matters-title" id="why-matters-title">Why This Matters</h2>
-      <p class="why-matters-text">
-        RSA remains one of the most widely deployed cryptographic algorithms on the planet in 2026 — found in TLS 
-        certificates, SSH keys, JWT signing, code signing, S/MIME email, and more. Yet real-world RSA deployments 
-        still fail in predictable ways: <em>incorrect padding choices, small public exponents without proper padding, 
-        legacy PKCS#1 v1.5 encryption left in place</em>. The Bleichenbacher attack — published 1998 — was still 
-        found in production TLS stacks in 2017. Understanding exactly how and why these attacks work is not academic; 
-        it is the difference between shipping secure systems and shipping exploitable ones.
-      </p>
-      <p class="why-matters-text" style="margin-top: 1rem;">
-        The quantum migration has begun. Every system that uses RSA today needs a migration plan. 
-        ML-KEM (Kyber) and ML-DSA (Dilithium) are the replacements — explore them in the related demos below.
-      </p>
-    </div>
-  </aside>
-
-  <!-- ===== CROSS-LINKS ===== -->
-  <section class="cross-links" aria-labelledby="cross-links-title">
-    <h2 class="cross-links-title" id="cross-links-title">Related Crypto Lab Demos</h2>
-    <div class="cross-link-grid">
-      <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/"
-         class="cross-link-card">
-        <span class="cross-link-name">crypto-lab-kyber-vault</span>
-        <span class="cross-link-desc">ML-KEM-768 (FIPS 203) — the RSA replacement. Post-quantum key encapsulation.</span>
-      </a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-iron-letter/"
-         class="cross-link-card">
-        <span class="cross-link-name">crypto-lab-iron-letter</span>
-        <span class="cross-link-desc">AES-GCM and ChaCha20-Poly1305 symmetric encryption and authenticated encryption.</span>
-      </a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/"
-         class="cross-link-card">
-        <span class="cross-link-name">crypto-lab-dilithium-seal</span>
-        <span class="cross-link-desc">ML-DSA-65 (FIPS 204) — post-quantum digital signatures.</span>
-      </a>
-      <a href="https://systemslibrarian.github.io/crypto-compare/#asymmetric"
-         class="cross-link-card">
-        <span class="cross-link-name">crypto-compare</span>
-        <span class="cross-link-desc">Side-by-side comparison of all asymmetric algorithms: RSA, ECC, PQC.</span>
-      </a>
-      <a href="https://crypto-lab.systemslibrarian.dev/"
-         class="cross-link-card">
-        <span class="cross-link-name">Crypto Lab</span>
-        <span class="cross-link-desc">Full collection of interactive cryptography demonstrations.</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
   <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
@@ -2108,32 +2059,12 @@
 
 <!-- END GENERATED RELATED DEMOS -->
 
-<footer role="contentinfo">
-    <div class="footer-inner">
-      <div class="footer-links">
-        <a href="https://github.com/systemslibrarian/crypto-lab-rsa-forge"
-           class="github-badge"
-           aria-label="View source code on GitHub: systemslibrarian/crypto-lab-rsa-forge"
-           rel="noopener noreferrer"
-           target="_blank">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          <span>systemslibrarian/crypto-lab-rsa-forge</span>
-        </a>
-      </div>
-      <p class="footer-links footer-related">Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">crypto-lab-kyber-vault</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/">crypto-lab-dilithium-seal</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-iron-letter/">crypto-lab-iron-letter</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/">crypto-lab-ecdsa-forge</a>,
-        <a href="https://systemslibrarian.github.io/crypto-lab-shor/">crypto-lab-shor</a>
-      </p>
-      <p class="footer-verse">
-        "So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31
-      </p>
-    </div>
+  <footer class="scripture-footer">
+    <p class="footer-links">Source code: <a href="https://github.com/systemslibrarian/crypto-lab-rsa-forge">systemslibrarian/crypto-lab-rsa-forge</a> · RSA, ECC and PQC side by side: <a href="https://systemslibrarian.github.io/crypto-compare/#asymmetric">crypto-compare</a> · Every demo: <a href="https://crypto-lab.systemslibrarian.dev/">Crypto Lab</a></p>
+    <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
   </footer>
+
+  </div>
 
   <script type="module" src="/src/main.ts"></script>
 </body>

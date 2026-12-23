@@ -3,7 +3,7 @@ import { seifertProbabilityRows, XBOX_DISPLAY } from './seifert-panel.js';
 export function mountExtensionPanels(): void {
   // The Challenge is in index.html already and stays the last tab, so these three go before it.
   const lastTab = document.getElementById('tab-challenge')!.parentElement!;
-  for (const [id,title] of [[7,'Implementation Pitfalls'],[8,'Parity Oracle'],[9,'Fault the Verifier']]) lastTab.insertAdjacentHTML('beforebegin',`<li role="none"><button class="tab-btn" role="tab" id="tab-${id}" aria-selected="false" aria-controls="panel-${id}" data-panel="${id}" tabindex="-1"><span class="tab-status-dot tab-status-danger" aria-hidden="true"></span><span>${title}</span></button></li>`);
+  for (const [id,title] of [[7,'Implementation Pitfalls'],[8,'Parity Oracle'],[9,'Fault the Verifier']]) lastTab.insertAdjacentHTML('beforebegin',`<li role="none"><button class="tab-btn exhibit-strip-item" role="tab" id="tab-${id}" aria-selected="false" aria-controls="panel-${id}" data-panel="${id}" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">0${id}</span> ${title}</button></li>`);
   document.getElementById('panel-challenge')!.insertAdjacentHTML('beforebegin',`
 <section id="panel-7" class="panel rsa-extension" role="tabpanel" aria-labelledby="tab-7" tabindex="0" hidden>
  <div class="panel-header"><h2 class="panel-title">Implementation Pitfalls</h2><p class="panel-description">RSA can be mathematically sound and still lose its private key through a deployment mistake. Flip one bit in a signing calculation, or give two employees the same modulus, and watch arithmetic expose the secret.</p></div>
