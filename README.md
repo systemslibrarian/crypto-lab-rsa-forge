@@ -126,7 +126,7 @@ npm run dev
 ## Build & Verify
 
 ```bash
-npm test          # Python kit (11 tests), then the lab's unit tests (74) and the Challenge game (16)
+npm test          # Python kit (18 tests), then the lab's unit tests (74) and the Challenge game (16)
 npx tsc --noEmit
 npm run build     # needs Python 3 for the kit's zip file
 npm run test:a11y # Playwright: WCAG A/AA scan of every tab, the Challenge included
