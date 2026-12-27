@@ -1626,7 +1626,7 @@
               <li>Order of events: public key and precomputation first, then temporary access to a raw RSA signing oracle for approximately 4.07 billion oracle queries.</li>
               <li>Oracle access ends; the attacker is then given a random target t and must produce t<sup>1/e</sup> mod N offline.</li>
               <li>Forgery can be repeated offline for any target after the oracle window closes.</li>
-              <li>The private key and primes are not recovered; the paper's point is the <em>temporary ability to forge chosen targets</em> without factoring the modulus.</li>
+              <li>The private key and primes are not recovered, and N is never factored. Only the oracle access is temporary: afterwards the attacker can keep forging signatures for new targets offline.</li>
             </ul>
           </div>
           <div class="oracle-mode-card" style="padding:1rem;">
@@ -1639,7 +1639,7 @@
           </div>
         </div>
         <div class="citation" style="margin-top: 1rem;">
-          <strong>Figure 6 / §1 / §2 / §5:</strong> the paper names this setting “delayed-target RSA” and explicitly separates it from the ordinary factoring task and the OM-RSA assumption. This is not “break RSA by factoring”; it is a temporary oracle-assisted forgery model that leaves N unbroken. The measured 1024-bit computation is real; the paper's larger-key estimates are extrapolations and upper bounds, as §6 states.
+          <strong>Figure 6 / §1 / §2 / §5:</strong> the paper names this setting “delayed-target RSA” and explicitly separates it from the ordinary factoring task and the OM-RSA assumption. This is not “break RSA by factoring”; it is a forgery model that needs raw-oracle access only for a limited time, and it leaves N unfactored. The measured 1024-bit computation is real; the paper's larger-key estimates are extrapolations and upper bounds, as §6 states.
         </div>
       </div>
 

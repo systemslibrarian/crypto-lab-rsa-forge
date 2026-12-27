@@ -132,6 +132,9 @@ test('2026 paper section: caveat, §4 values, verification, and toy malleability
   expect(sectionText).toContain('generated the key outside the HSM');
   expect(sectionText).toContain('black-box HSM');
   expect(sectionText).toContain('temporary oracle access');
+  // Only the oracle access is temporary. The ability to forge outlives it.
+  expect(sectionText).not.toContain('temporary ability');
+  expect(sectionText).toContain('keep forging signatures for new targets offline');
   expect(sectionText).toContain('approximately 4.07 billion');
 
   const e = await textOf(page, '#nfs-n');
