@@ -2,8 +2,9 @@
  *
  * The page and the README were corrected to separate two different things:
  * SP 800-57 Part 1 Rev. 5 Table 2 is a STRENGTH rating (2048-bit RSA at 112
- * bits, 3072-bit at 128), while NIST IR 8547 is a SCHEDULE — RSA at any key
- * size deprecated after 2030 and disallowed after 2035. src/oaep.ts kept the
+ * bits, 3072-bit at 128), while NIST IR 8547 is a SCHEDULE. Its dates (2030
+ * and 2035) were superseded on 30 December 2026 by csrc.nist.gov/projects/crypto-transitions:
+ * RSA at any key size deprecated after 2028, with disallowance planned after 2032. src/oaep.ts kept the
  * old shorthand, "NIST SP 800-57 Part 1 Rev. 5 — 2048-bit minimum, 3072+ for
  * long-term", which reads as though a bigger modulus buys more time.
  *
@@ -37,8 +38,8 @@ describe('RSA key-size guidance', () => {
     for (const [name, text] of Object.entries(sources)) {
       if (!text.includes('SP 800-57')) continue;
       expect(text, `${name} names IR 8547 alongside SP 800-57`).toContain('IR 8547');
-      expect(text, `${name} gives the disallowed date`).toMatch(/2035/);
-      expect(text, `${name} gives the deprecation date`).toMatch(/2030/);
+      expect(text, `${name} gives the disallowed date`).toMatch(/disallow it after 2032/);
+      expect(text, `${name} gives the deprecation date`).toMatch(/(deprecates? RSA at (ANY|every) key size|deprecated)[^.]{0,30}2028/);
     }
   });
 

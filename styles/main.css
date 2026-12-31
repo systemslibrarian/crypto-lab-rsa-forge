@@ -1020,6 +1020,7 @@ main {
   color: var(--c-text-muted);
 }
 .citation a,
+.card-description a,
 .intro-onramp-more a,
 .card li a { color: var(--c-primary); text-decoration: underline; }
 

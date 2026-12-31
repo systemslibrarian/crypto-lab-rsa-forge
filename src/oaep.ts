@@ -7,8 +7,9 @@
  *
  * Key sizes: SP 800-57 Part 1 Rev. 5 Table 2 rates 2048-bit RSA at 112 bits of
  * security strength and 3072-bit at 128. That is a strength rating, not a
- * schedule: NIST IR 8547 (final, October 2026) deprecates RSA at ANY key size
- * after 2030 and disallows it after 2035, so a larger modulus buys strength
+ * schedule: NIST's transition page (30 December 2026), which supersedes the
+ * dates in NIST IR 8547, deprecates RSA at ANY key size after 2028 and plans to
+ * disallow it after 2032, so a larger modulus buys strength
  * but no extra time. See README.md “What Can Go Wrong”.
  */
 

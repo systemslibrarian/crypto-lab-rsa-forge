@@ -583,7 +583,7 @@
         <p class="card-description">
           Real 2048-bit and 4096-bit RSA key pairs generated using the browser's WebCrypto API.
           NIST SP 800-57 Part 1 Rev. 5 sets a 2048-bit minimum (112-bit strength) and rates 3072-bit at 128 bits;
-          NIST IR 8547 (final, October 2026) deprecates RSA at every key size after 2030 and disallows it after 2035.
+          NIST's <a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" rel="noopener noreferrer">transition dates of 30 December 2026</a>, which replace those in NIST IR 8547, deprecate RSA at every key size after 2028 and would disallow it after 2032.
           The figures below are <em>classical</em> security strengths from SP 800-57 Part 1 Rev. 5. That is a
           different scale from the NIST PQC security categories used in the comparison table further down —
           no RSA key size reaches PQC category 1, because Shor's algorithm breaks RSA outright.
@@ -1985,7 +1985,7 @@
           <li><strong style="color: var(--color-text);">Classical factoring:</strong> The general number field sieve is sub-exponential in the modulus length. NIST's 112-bit estimate for RSA-2048 is a comparison of attack costs, not an exact count of processor operations or a guarantee for poorly generated keys.</li>
           <li><strong style="color: var(--color-text);">Shor's algorithm:</strong> Reduces factoring to quantum order-finding in polynomial time. Hardware costs depend on the circuit, error correction, and acceptable runtime. <a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener noreferrer">Gidney's 2025 resource estimate</a> gives under one million noisy physical qubits and under one week for RSA-2048 under its stated hardware assumptions. It is an estimate, not an executed break or an arrival date.</li>
           <li><strong style="color: var(--color-text);">Harvest now, decrypt later:</strong> Recorded RSA key-transport sessions can be exposed if a future attacker recovers the decryption key. A signature alone is a different role: breaking a signing key enables forgery rather than directly decrypting a recorded conversation.</li>
-          <li><strong style="color: var(--color-text);">Migration:</strong> <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener noreferrer">NIST IR 8547 (October 2026)</a> describes transition dates and risk priorities. Consider both how long data must remain confidential and how long migration takes; a migration deadline tells us when to prepare, not when a quantum computer will be able to break RSA.</li>
+          <li><strong style="color: var(--color-text);">Migration:</strong> <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener noreferrer">NIST IR 8547 (October 2026)</a> describes risk priorities; NIST's <a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" rel="noopener noreferrer">transition page</a> has carried the current dates since 30 December 2026. Consider both how long data must remain confidential and how long migration takes; a migration deadline tells us when to prepare, not when a quantum computer will be able to break RSA.</li>
         </ul>
         <div class="alert alert-warn" role="note" style="margin-top: 1rem;">
           <span class="alert-icon" aria-hidden="true">🔭</span>
